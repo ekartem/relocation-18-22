@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Опис агентної моделі «Виїзд 18-22»: міграція під час війни за обмежень на виїзд.">
+  <title>Виїзд 18-22 · Опис моделі</title>
+  <style>
+:root {
+  color-scheme: light;
+  --page: #eef0f4;
+  --paper: #fdfdfb;
+  --ink: #272b35;
+  --muted: #636a7a;
+  --accent: #4a5c8a;
+  --accent-dark: #33426b;
+  --line: #cdd2dd;
+  --soft: #eef1f7;
+  --link: #3c5a8e;
+  --accent-soft: #e7ebf4;
+}
+* { box-sizing: border-box; }
+html { min-width: 320px; background: var(--page); }
+body {
+  margin: 0;
+  padding: 42px 22px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.70), transparent 30rem),
+    var(--page);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.62;
+}
+article.document {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  padding: clamp(38px, 7vw, 74px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(45, 52, 75, 0.10);
+}
+h1, h2, h3 {
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+h1 {
+  margin: 0 0 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+h2 {
+  margin: 2.3em 0 0.65em;
+  color: var(--accent-dark);
+  font-size: 1.34rem;
+  font-weight: 750;
+  letter-spacing: -0.012em;
+}
+h3 { margin: 1.8em 0 0.55em; color: #3a4258; font-size: 1.08rem; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.45em; }
+li { margin: 0.26em 0; }
+a { color: var(--link); text-underline-offset: 0.14em; }
+.document-meta {
+  margin: 0 0 24px;
+  padding-left: 13px;
+  color: var(--muted);
+  border-left: 3px solid var(--accent);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+code {
+  padding: 0.12em 0.34em;
+  color: #33426b;
+  background: #eef1f7;
+  border-radius: 4px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.83em;
+}
+.document-figure {
+  margin: 22px 0 28px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  break-inside: avoid;
+  overflow-x: auto;
+}
+.document-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.document-figure img.diagram { min-width: 680px; }
+figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.figure-label { color: var(--accent-dark); font-weight: 750; }
+.table-caption { color: var(--muted); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 0.86rem; }
+.table-wrap { width: 100%; margin: 20px 0 28px; overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.table-wrap--wide table { min-width: 1050px; }
+th, td { padding: 11px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+th { color: var(--accent-dark); background: var(--soft); font-weight: 750; }
+tbody tr:nth-child(even) td { background: #f8f9fc; }
+@media (max-width: 640px) {
+  body { padding: 14px; font-size: 18px; }
+  article.document { padding: 30px 20px; border-radius: 13px; }
+  .document-figure { margin-inline: -8px; padding: 9px; }
+}
+@media print {
+  @page { size: A4; margin: 18mm; }
+  html, body { background: #ffffff; }
+  body { padding: 0; color: #000000; font-size: 10.5pt; }
+  article.document { width: auto; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+  h2, h3 { break-after: avoid; }
+  .document-figure { padding: 0; border: 0; overflow: visible; }
+  .document-figure img.diagram { min-width: 0; }
+  a { color: inherit; text-decoration: none; }
+}
+  .site-bar { width:min(1080px,calc(100% - 32px)); margin:20px auto 0; display:flex; align-items:center; justify-content:space-between; gap:14px; font-size:.9rem; }
+.site-bar > a { color:var(--accent); font-weight:700; white-space:nowrap; text-decoration:none; }
+.site-bar > a:hover { text-decoration:underline; }
+.site-bar .lang-switch { display:inline-flex; gap:3px; padding:3px; background:#fff; border:1px solid var(--line); border-radius:999px; }
+.site-bar .lang-opt { display:inline-flex; min-width:58px; min-height:30px; align-items:center; justify-content:center; padding:0 13px; color:var(--accent); border-radius:999px; font-size:.75rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; }
+.site-bar .lang-opt:hover { background:var(--accent-soft); }
+.site-bar .lang-opt[aria-current] { color:#fff; background:var(--accent); }
+@media print { .site-bar { display:none; } }
+
+.doc-byline{display:block;margin:0 0 26px;color:var(--muted);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:.88rem;line-height:1.5;padding-left:13px;border-left:3px solid var(--accent)}
+/* type-scale-112 */
+@media screen { html { font-size:112.5%; } }
+</style>
+</head>
+<body>
+<nav class="site-bar" aria-label="Document navigation">
+    <a href="index_ua.html">← До огляду</a>
+    <div class="lang-switch" role="group" aria-label="Мова">
+      <a class="lang-opt" href="relocation-18-22-model-description_en.html" hreflang="en" lang="en" title="English">EN</a>
+      <a class="lang-opt" href="relocation-18-22-model-description_ua.html" hreflang="uk" lang="uk" title="Українська" aria-current="page">UA</a>
+    </div>
+  </nav>
+  <article class="document">
+<h1>Виїзд 18-22 · Опис моделі</h1>
+<p class="doc-byline">Артем Сердюк · Державний університет «Житомирська політехніка» · Національний університет «Києво-Могилянська академія» · <a href="mailto:a.serdiuk@ukma.edu.ua">a.serdiuk@ukma.edu.ua</a> · Грудень 2026 року</p>
+<p>Опис відповідає версії моделі «Виїзд 18-22» (Relocation 18-22), опублікованій на Zenodo (<a href="https://doi.org/10.5281/zenodo.17048002" class="uri">https://doi.org/10.5281/zenodo.17048002</a>) та Modeling Commons (модель 7700). За основу взято вкладку Info й опис на Zenodo, а в разі розбіжностей – код моделі. Модель реалізовано в NetLogo 6.4, її також можна запускати у вебпереглядачі.</p>
+<h2>Для чого створено модель</h2>
+<p>«Виїзд 18-22» – агентна модель міграції під час війни. Кожна людина представлена окремим агентом, який діє за визначеними правилами, а загальні закономірності міграції формуються внаслідок їхніх рішень і взаємодій. Щодня агенти можуть вирішити залишитися в прифронтовому місті, переїхати до безпечного або повернутися додому.</p>
+<p>Модель дозволяє досліджувати вплив обмежень на виїзд із країни на міграцію населення. Її створено після того, як наприкінці серпня 2025 року уряд України дозволив перетинати кордон чоловікам віком 18–22 роки. У моделі порівнюються п’ять сценаріїв з різними обмеженнями на виїзд.</p>
+<p>За основу взято попередню авторську модель Refugee Relocation (модель 5, <a href="https://doi.org/10.5281/zenodo.15823652" class="uri">https://doi.org/10.5281/zenodo.15823652</a>). З неї запозичено механізми накопичення стресу, вибору міста для переїзду, адаптації та повернення додому. У новій моделі враховано ще чотири чинники: вік і стать, заборону на виїзд для певної групи населення, спроби незаконного виїзду та тривогу через можливу мобілізацію.</p>
+<h2>Середовище моделі</h2>
+<p>У моделі чотири міста, розташовані на сітці 2 × 2. Два східні міста розташовані біля лінії фронту й потерпають від бойових дій, два західні – безпечні. У кожній парі міст (східній і західній) одне відновлюється після руйнувань швидше за інше.</p>
+<p>Переїзд із прифронтового міста до безпечного відтворює виїзд за межі території, на якій діють обмеження. Окремого державного кордону та іншої країни в моделі немає.</p>
+<p>На початку всі чотири міста мають однакову кількість мешканців (<code>number-of-citizens</code>; в опублікованих експериментах – 500 на місто). Чоловіків і жінок порівну. Вік агентів задається сумішшю трьох нормальних розподілів, параметри яких підібрано окремо для чоловіків і жінок за статево-віковою пірамідою населення України 2025 року (PopulationPyramid.net, 2025). Кожні 365 днів агенти стають на рік старшими, тож можуть переходити між віковими групами, на які поширюються різні обмеження. Кожен також має заощадження (економічний стан), відчуття безпеки, рівень стресу та невелике коло друзів і родичів (<code>friends-and-family</code>).</p>
+<p>Один крок симуляції відповідає одному дню. Інтенсивність бойових дій змінюється циклічно, з періодом 120 днів, і оновлюється раз на сім днів. Війна триває протягом усієї симуляції.</p>
+<figure class="document-figure"><a class="figure-zoom" href="img/daily-cycle_ua.svg" target="_blank" rel="noopener"><img src="img/daily-cycle_ua.svg" alt="Один день у моделі. Червоним позначено елементи, додані до моделі Refugee Relocation; пунктирна стрілка показує вплив, а не крок." loading="lazy"></a><figcaption><span class="figure-label">Рисунок 1.</span> Один день у моделі. Червоним позначено елементи, додані до моделі Refugee Relocation; пунктирна стрілка показує вплив, а не крок.</figcaption></figure>
+<h2>Стрес і рішення про виїзд</h2>
+<p>Модель спирається на транзакційну теорію стресу Річарда Лазаруса і Сьюзен Фолкман: людина оцінює загрозу та ресурси, які має для її подолання (Lazarus and Folkman, 1984).</p>
+<p>Окремі події можуть самі по собі спонукати до думки про виїзд: кілька днів обстрілів поспіль, значні особисті втрати або від’їзд друзів і родичів. Якщо жодної з цих подій недостатньо, їхній вплив підсумовується з урахуванням ваг: обстріли (3,7), особисті втрати (3,3), від’їзд друзів і родичів (4,2), брак безпеки (5,8). Хронічний стрес накопичується через небезпеку, скрутне матеріальне становище та соціальну ізоляцію. Цей механізм спирається на теорію збереження ресурсів Стівена Гобфолла, згідно з якою стрес виникає через втрату ресурсів або загрозу такої втрати (Hobfoll, 1989). Коли сумарна оцінка перевищує індивідуальний поріг (<code>movement-threshold</code>), людина починає розглядати можливість переїзду.</p>
+<p>Обираючи місто, агенти оцінюють очікувані зміни економічних умов (вага 0,22), безпеки (0,83) та соціальних зв’язків (0,33). Відстань зменшує оцінку з вагою 0,14. До неї також додається випадкова складова, яка зростає зі стресом. Далі агент оцінює, чи вистачить йому заощаджень на переїзд: що вищий стрес, то менша сума потрібна для виїзду. Значення ваг отримано під час калібрування попередньої моделі на даних опитувань українських біженців.</p>
+<figure class="document-figure"><a class="figure-zoom" href="img/decision-to-leave.png" target="_blank" rel="noopener"><img src="img/decision-to-leave.png" alt="Рішення про виїзд, схема з презентації «Виїзд 18-22» (підписи англійською). Червоним позначено елементи, додані до моделі Refugee Relocation: стрес через заборону на виїзд, тривогу через можливу мобілізацію, суворість прикордонного контролю, наявні кошти та спробу незаконного виїзду." loading="lazy"></a><figcaption><span class="figure-label">Рисунок 2.</span> Рішення про виїзд, схема з презентації «Виїзд 18-22» (підписи англійською). Червоним позначено елементи, додані до моделі Refugee Relocation: стрес через заборону на виїзд, тривогу через можливу мобілізацію, суворість прикордонного контролю, наявні кошти та спробу незаконного виїзду.</figcaption></figure>
+
+<h2>Обмеження на виїзд і спроби незаконного виїзду</h2>
+<p>Якщо заборону ввімкнено (<code>migration-restrictions-enabled?</code>), агенти визначеної статі (<code>restricted-genders</code>) та віку (від <code>min-restricted-age</code> до <code>max-restricted-age</code>) не можуть законно виїхати з прифронтового міста. За замовчуванням це чоловіки віком 20–60 років. Інші агенти можуть виїжджати без цих обмежень. Оскільки в моделі використовуються п’ятирічні вікові групи, нижня межа у 20 років умовно відтворює заборону для чоловіків від 18 років, що діяла до серпня 2025 року.</p>
+<p>Якщо людина, на яку поширюється заборона, вирішує виїхати, вона залишається в місті, а її рівень стресу зростає на 10 балів. Коли він сягає 90 зі 100, людина намагається виїхати незаконно, не частіше ніж раз на 30 днів. Базова ймовірність успіху становить 25 %, а для найзаможніших агентів вона може бути вищою ще на 10 відсоткових пунктів. Параметр <code>border-control-strictness</code> знижує цю ймовірність щонайбільше на 85 %, причому його вплив нелінійний. За значення 50 ймовірність успіху в моделі становить приблизно 17–25 %, за значення 100 – близько 4–5 %. У разі успішної спроби агент витрачає 30 % заощаджень і переїжджає до обраного міста. У разі невдачі він втрачає 39 % заощаджень, рівень стресу зростає на 40 балів, а тривоги через можливу мобілізацію – на 20. Це параметри симуляції, а не оцінки реальних шансів чи витрат на перетин кордону.</p>
+<figure class="document-figure"><a class="figure-zoom" href="img/exit-ban_ua.svg" target="_blank" rel="noopener"><img src="img/exit-ban_ua.svg" alt="Що відбувається, коли людина, на яку діє заборона, вирішує виїхати. Імовірності та витрати – це параметри симуляції." loading="lazy"></a><figcaption><span class="figure-label">Рисунок 3.</span> Що відбувається, коли людина, на яку діє заборона, вирішує виїхати. Імовірності та витрати – це параметри симуляції.</figcaption></figure>
+<p>Мешканці прифронтових міст, на яких поширюється заборона, також відчувають стрес через обмеження на виїзд. Він зростає швидше, якщо людина хоче виїхати, якщо її друзі відчувають такий самий стрес або якщо серед них є ті, хто вже переїхав до безпечного міста, попри заборону. Щодня цей стрес не лише накопичується, а й частково спадає, тому з часом наближається до певного рівня. Він поступово зменшується, коли заборона перестає поширюватися на людину або вона виїжджає з прифронтового міста. Якщо рівень цього стресу перевищує 60 балів, він збільшує сумарну оцінку, що спонукає до переїзду, і знижує поріг рішення про виїзд на 40 %.</p>
+<h2>Тривога через можливу мобілізацію</h2>
+<p>Мешканці прифронтових міст визначеної статі та віку (<code>conscripted-genders</code>, <code>min-conscription-age</code>, <code>max-conscription-age</code>; за замовчуванням – чоловіки віком 25–60 років) відчувають тривогу через можливу мобілізацію. Вона зростає швидше під час інтенсивних бойових дій, а також коли тривожаться друзі. Як і стрес через обмеження на виїзд, вона поступово наближається до певного рівня і зменшується, коли людина залишає відповідну вікову групу або прифронтове місто. Якщо рівень тривоги перевищує 70 балів, поріг рішення про виїзд знижується на 30 %. Саму мобілізацію в моделі не відтворено.</p>
+<p>Обидва чинники щодня підвищують загальний рівень стресу з вагами 0,3 для тривоги через можливу мобілізацію та 0,4 для стресу через заборону на виїзд. Цей механізм спирається на гіпотезу персеверативного мислення (perseverative cognition) Йоса Броссхота та його колег: тривожні думки й постійне обмірковування загрози можуть подовжувати стресову реакцію організму як до самої події, так і після неї, навіть у періоди відносного спокою (Brosschot, Gerin and Thayer, 2006).</p>
+<figure class="document-figure"><a class="figure-zoom" href="img/stressors_ua.svg" target="_blank" rel="noopener"><img src="img/stressors_ua.svg" alt="Два чинники стресу, додані в моделі «Виїзд 18-22»: що їх посилює (пунктирні стрілки) і на що вони впливають. Числа на стрілках – ваги та порогові значення з коду моделі." loading="lazy"></a><figcaption><span class="figure-label">Рисунок 4.</span> Два чинники стресу, додані в моделі «Виїзд 18-22»: що їх посилює (пунктирні стрілки) і на що вони впливають. Числа на стрілках – ваги та порогові значення з коду моделі.</figcaption></figure>
+<h2>Адаптація та повернення біженців</h2>
+<p>Після переїзду до безпечного міста біженці шукають роботу, поступово менше сумують за домом (<code>nostalgia</code>), відновлюють соціальні зв’язки й адаптуються до нового середовища. Безробітні біженці отримують щомісячну допомогу в розмірі до 30 умовних грошових одиниць. Що більші їхні заощадження, то менша допомога. Ті, хто має 300 одиниць або більше, допомоги не отримують.</p>
+<p>Біженці також можуть вирішити повернутися додому. Рішення ґрунтується на теорії перспектив, згідно з якою люди надають втратам більшої ваги, ніж рівноцінним виграшам (Kahneman and Tversky, 1979). Агенти оцінюють очікувані зміни економічних умов (0,40), безпеки (0,37), соціальних зв’язків (0,00) та відновлення свого житла (0,16). Отриману оцінку порівнюють із порогом рішення про переїзд. Повернення можливе, лише якщо заощаджень разом із виплатою на повернення вистачає на дорогу. Максимальний розмір щомісячної допомоги та виплати на повернення задано в коді: 30 і 0 відповідно. Оскільки війна в моделі не закінчується, усі повернення відбуваються під час війни.</p>
+<figure class="document-figure"><a class="figure-zoom" href="img/decision-to-return.png" target="_blank" rel="noopener"><img src="img/decision-to-return.png" alt="Рішення про повернення (підписи англійською). Стрес через заборону на виїзд (червоним) впливає на поріг рішення про переїзд; ваги виштовхувальних і притягувальних чинників подано на стрілках." loading="lazy"></a><figcaption><span class="figure-label">Рисунок 5.</span> Рішення про повернення (підписи англійською). Стрес через заборону на виїзд (червоним) впливає на поріг рішення про переїзд; ваги виштовхувальних і притягувальних чинників подано на стрілках.</figcaption></figure>
+
+<h2>Сценарії</h2>
+<p>В опублікованому експерименті порівняно п’ять сценаріїв з різними обмеженнями на виїзд. У кожному з них чотири міста по 500 мешканців, по п’ять друзів і родичів на людину та значення суворості прикордонного контролю 50. Для кожного сценарію проведено 20 прогонів тривалістю 1 095 днів (три роки).</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Сценарій</th>
+<th>Заборона на виїзд для чоловіків</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Базовий</td>
+<td>Віком від 20 до 60 років, протягом усього прогону</td>
+</tr>
+<tr>
+<td>Без обмежень</td>
+<td>Немає</td>
+</tr>
+<tr>
+<td>25–60 від початку</td>
+<td>Віком від 25 до 60 років, протягом усього прогону</td>
+</tr>
+<tr>
+<td>Підвищення до 25 на 550-й день</td>
+<td>Віком від 20 до 60 років; із 550-го дня – від 25 до 60</td>
+</tr>
+<tr>
+<td>Скасування обмежень на 550-й день</td>
+<td>Віком від 20 до 60 років; із 550-го дня – немає</td>
+</tr>
+</tbody>
+</table></div>
+<p>На 1-й, 365-й, 730-й та 1 095-й день кожного прогону фіксуються два показники: чисельність населення двох прифронтових міст і кількість чоловіків віком 20–24 роки серед їхніх мешканців. Це показники чисельності населення, а не кількості виїздів. Вони враховують прибуття з інших міст, а другий показник також залежить від переходу агентів до інших вікових груп.</p>
+<h2>Як користуватися моделлю</h2>
+<p>Натисніть <strong>Setup</strong>, щоб створити міста та їхніх мешканців. Натисніть <strong>Go</strong>, щоб запустити симуляцію, і ще раз, щоб призупинити її.</p>
+<p><strong>Параметри та перемикачі</strong></p>
+<ul>
+<li><strong>number-of-citizens</strong> (100–1000, за замовчуванням 100) – початкова кількість мешканців кожного міста. Загальна чисельність населення вчетверо більша.</li>
+<li><strong>friends-and-family</strong> (1–10, за замовчуванням 5) – кількість друзів і родичів агента у своєму місті.</li>
+<li><strong>migration-restrictions-enabled?</strong> (за замовчуванням увімкнено) – вмикає або вимикає заборону на виїзд.</li>
+<li><strong>restricted-genders</strong> (за замовчуванням male) – на кого поширюється заборона: на чоловіків, жінок або всіх.</li>
+<li><strong>min-restricted-age</strong> і <strong>max-restricted-age</strong> (за замовчуванням 20 і 60) – вікові межі заборони.</li>
+<li><strong>border-control-strictness</strong> (0–100, за замовчуванням 50) – ступінь впливу прикордонного контролю на ймовірність незаконного виїзду в моделі.</li>
+<li><strong>conscripted-genders</strong> (за замовчуванням male), <strong>min-conscription-age</strong> і <strong>max-conscription-age</strong> (за замовчуванням 25 і 60) – визначають, які агенти відчувають тривогу через можливу мобілізацію.</li>
+</ul>
+<p><strong>Лічильники</strong></p>
+<ul>
+<li><strong>Total Imigrants</strong> – мешканці двох безпечних міст, які прибули з інших міст.</li>
+<li><strong>Returnees</strong> – біженці, які повернулися до двох прифронтових міст.</li>
+<li><strong>Forbidden to Leave</strong> – мешканці прифронтових міст, на яких поширюється заборона на виїзд.</li>
+<li><strong>Illegal Exit Tries</strong> та <strong>Illegal Imigrants</strong> – кількість спроб незаконного виїзду та кількість людей, яким вдалося переїхати.</li>
+<li><strong>City 0 … City 3</strong> – поточна чисельність населення кожного міста і кількість тих, хто прибув з інших міст.</li>
+</ul>
+<p><strong>Графіки</strong></p>
+<ul>
+<li><strong>Hostilities</strong> – інтенсивність бойових дій.</li>
+<li><strong>Population</strong> – зміни чисельності населення кожного міста.</li>
+<li><strong>Population Per City</strong> – населення кожного міста за віком і статтю.</li>
+<li><strong>Men’s Stress Distribution</strong> – тривога через можливу мобілізацію та стрес через заборону на виїзд за віковими групами.</li>
+<li><strong>Stress per City</strong> – рівень стресу за віком і статтю в кожному місті.</li>
+</ul>
+<p><strong>Кольори агентів:</strong> червоний – звичайний стан; помаранчевий – агент розглядає можливість переїзду або переважає тривога через можливу мобілізацію; жовтий – агент переїхав; фіолетовий – агент виїхав незаконно або переважає стрес через заборону на виїзд.</p>
+<h2>Що можна дослідити</h2>
+<ul>
+<li>Порівняйте кількість спроб незаконного виїзду та успішних переїздів у моделі за різних значень суворості прикордонного контролю (0, 50 і 100).</li>
+<li>Вимкніть заборону або змініть <code>min-restricted-age</code> в межах 18–25 років. Простежте за зміною чисельності чоловіків віком 20–24 роки на графіку <strong>Population Per City</strong>.</li>
+<li>Змініть вікові межі мобілізації та порівняйте два чинники стресу на графіку <strong>Men’s Stress Distribution</strong>.</li>
+<li>Змінюйте <code>friends-and-family</code> від 1 до 10 і простежте, чи виїжджають люди більшими групами.</li>
+</ul>
+<h2>Література</h2>
+<p>Brosschot, J. F., Gerin, W., &amp; Thayer, J. F. (2006). The perseverative cognition hypothesis: A review of worry, prolonged stress-related physiological activation, and health. <em>Journal of Psychosomatic Research</em>, 60(2), 113–124.</p>
+<p>Hobfoll, S. E. (1989). Conservation of resources: A new attempt at conceptualizing stress. <em>American Psychologist</em>, 44(3), 513–524.</p>
+<p>Hobfoll, S. E. (2001). The influence of culture, community, and the nested-self in the stress process: Advancing conservation of resources theory. <em>Applied Psychology</em>, 50(3), 337–421.</p>
+<p>Kahneman, D., &amp; Tversky, A. (1979). Prospect theory: An analysis of decision under risk. <em>Econometrica</em>, 47(2), 263–291.</p>
+<p>Lazarus, R. S., &amp; Folkman, S. (1984). <em>Stress, appraisal, and coping</em>. Springer.</p>
+<p>PopulationPyramid.net. (2025). <em>Ukraine 2025</em>. <a href="https://www.populationpyramid.net/ukraine/2025/" class="uri">https://www.populationpyramid.net/ukraine/2025/</a></p>
+<p>Serdyuk, A. (2025). <em>ODD for War Migration Model (model 5)</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.15823652" class="uri">https://doi.org/10.5281/zenodo.15823652</a></p>
+
+  </article>
+</body>
+</html>

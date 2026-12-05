@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1199" height="680" viewBox="0 0 1199 680">
+  <defs>
+    <style type="text/css"><![CDATA[
+      .box      { fill: #FFF; stroke: #000; stroke-width: 2; }
+      .box-new  { fill: #F8CECC; stroke: #B85450; stroke-width: 3; }
+      .link     { fill: none; stroke: #000; stroke-width: 2; }
+      .influence{ fill: none; stroke: #000; stroke-width: 2; stroke-dasharray: 7,5; }
+      .label    { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .detail   { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .ann      { font: bold 18px 'Times New Roman', Times, serif; text-anchor: middle;
+                  stroke: #FFF; stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+      .ann-start{ font: bold 18px 'Times New Roman', Times, serif; text-anchor: start;
+                  stroke: #FFF; stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+      .sup      { font-size: 14px; }
+    ]]></style>
+    <!-- Arrowhead: tip lands exactly on the target border (refX = width) -->
+    <marker id="arrowhead" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFF"/>
+
+  <!-- ============================================================ -->
+  <!-- Daily steps: ageing, hostilities, cities, citizens           -->
+  <!-- ============================================================ -->
+  <g id="row-1">
+    <rect class="box-new" x="10" y="22" width="226" height="64" rx="6"/>
+    <text class="label" x="123" y="51">Старіння агентів</text>
+    <text class="detail" x="123" y="71">кожні 365 днів</text>
+    <rect class="box" x="316" y="10" width="226" height="88" rx="6"/>
+    <text class="label" x="429" y="39">Оновлення</text>
+    <text class="label" x="429" y="63">бойових дій</text>
+    <text class="detail" x="429" y="83">кожні 7 днів</text>
+    <rect class="box" x="622" y="22" width="226" height="64" rx="6"/>
+    <text class="label" x="735" y="51">Вплив на міста</text>
+    <text class="detail" x="735" y="71">руйнування, відновлення</text>
+    <rect class="box" x="928" y="12" width="226" height="84" rx="6"/>
+    <text class="label" x="1041" y="41">Вплив на мешканців</text>
+    <text class="detail" x="1041" y="61">травми, відновлення,</text>
+    <text class="detail" x="1041" y="81">підтримка</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Trigger migration and the two stressors that feed it         -->
+  <!-- ============================================================ -->
+  <g id="trigger">
+    <rect class="box" x="928" y="148" width="226" height="84" rx="6"/>
+    <text class="label" x="1041" y="177">Поштовх до виїзду</text>
+    <text class="detail" x="1041" y="197">сумарна оцінка</text>
+    <text class="detail" x="1041" y="217">і поріг рішення</text>
+    <rect class="box-new" x="622" y="134" width="226" height="112" rx="6"/>
+    <text class="label" x="735" y="163">Тривога через</text>
+    <text class="label" x="735" y="187">мобілізацію і стрес</text>
+    <text class="label" x="735" y="211">через заборону</text>
+    <text class="detail" x="735" y="231">знижують поріг рішення</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Exit-ban check (decision diamond)                            -->
+  <!-- ============================================================ -->
+  <g id="ban-decision">
+    <polygon class="box-new" points="1041,282 1189,350 1041,418 893,350"/>
+    <text class="label" x="1041" y="345">Чи діє заборона</text>
+    <text class="label" x="1041" y="369">на виїзд?</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Legal relocation and life in the new city                    -->
+  <!-- ============================================================ -->
+  <g id="relocation">
+    <rect class="box" x="622" y="308" width="226" height="84" rx="6"/>
+    <text class="label" x="735" y="337">Оцінка переїзду</text>
+    <text class="detail" x="735" y="357">вибір міста,</text>
+    <text class="detail" x="735" y="377">перевірка заощаджень</text>
+    <rect class="box" x="316" y="316" width="226" height="68" rx="6"/>
+    <text class="label" x="429" y="345">Виїзд до</text>
+    <text class="label" x="429" y="369">обраного міста</text>
+    <rect class="box" x="10" y="296" width="226" height="108" rx="6"/>
+    <text class="label" x="123" y="325">Адаптація</text>
+    <text class="label" x="123" y="349">в новому місті</text>
+    <text class="detail" x="123" y="369">робота, туга за домом,</text>
+    <text class="detail" x="123" y="389">адаптація</text>
+    <rect class="box" x="10" y="482" width="226" height="68" rx="6"/>
+    <text class="label" x="123" y="511">Рішення про</text>
+    <text class="label" x="123" y="535">повернення</text>
+    <rect class="box" x="316" y="494" width="226" height="44" rx="6"/>
+    <text class="label" x="429" y="523">Повернення додому</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Illegal attempt and its outcomes                             -->
+  <!-- ============================================================ -->
+  <g id="illegal-branch">
+    <rect class="box-new" x="928" y="462" width="226" height="108" rx="6"/>
+    <text class="label" x="1041" y="491">Спроба незаконного</text>
+    <text class="label" x="1041" y="515">виїзду</text>
+    <text class="detail" x="1041" y="535">за стресу ≥ 90, не частіше</text>
+    <text class="detail" x="1041" y="555">ніж раз на 30 днів</text>
+    <rect class="box" x="928" y="626" width="226" height="44" rx="6"/>
+    <text class="label" x="1041" y="655">Залишається в місті</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Arrows (drawn after all shapes) and their labels             -->
+  <!-- ============================================================ -->
+  <g id="arrows">
+    <path class="link" d="M 236,54 L 316,54" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 542,54 L 622,54" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 848,54 L 928,54" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 1041,96 L 1041,148" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 848,190 L 928,190" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 1041,232 L 1041,282" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 893,350 L 848,350" marker-end="url(#arrowhead)"/>
+    <text class="ann" x="870" y="340">ні</text>
+    <path class="link" d="M 1041,418 L 1041,462" marker-end="url(#arrowhead)"/>
+    <text class="ann-start" x="1051" y="446">так</text>
+    <path class="link" d="M 928,516 L 735,516 L 735,392" marker-end="url(#arrowhead)"/>
+    <text class="ann" x="852" y="506">успіх</text>
+    <path class="link" d="M 1041,570 L 1041,626" marker-end="url(#arrowhead)"/>
+    <text class="ann-start" x="1051" y="593">невдача або</text>
+    <text class="ann-start" x="1051" y="615">без спроби</text>
+    <path class="link" d="M 622,350 L 542,350" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 316,350 L 236,350" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 123,404 L 123,482" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 236,516 L 316,516" marker-end="url(#arrowhead)"/>
+  </g>
+</svg>

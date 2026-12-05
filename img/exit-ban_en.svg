@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns="http://www.w3.org/2000/svg" width="673" height="804" viewBox="0 0 673 804">
+  <defs>
+    <style type="text/css"><![CDATA[
+      .box      { fill: #FFF; stroke: #000; stroke-width: 2; }
+      .box-new  { fill: #F8CECC; stroke: #B85450; stroke-width: 3; }
+      .link     { fill: none; stroke: #000; stroke-width: 2; }
+      .influence{ fill: none; stroke: #000; stroke-width: 2; stroke-dasharray: 7,5; }
+      .label    { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .detail   { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .ann      { font: bold 18px 'Times New Roman', Times, serif; text-anchor: middle;
+                  stroke: #FFF; stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+      .ann-start{ font: bold 18px 'Times New Roman', Times, serif; text-anchor: start;
+                  stroke: #FFF; stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+      .sup      { font-size: 14px; }
+    ]]></style>
+    <!-- Arrowhead: tip lands exactly on the target border (refX = width) -->
+    <marker id="arrowhead" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFF"/>
+
+  <!-- ============================================================ -->
+  <!-- Start: a person decides to leave a front-line city           -->
+  <!-- ============================================================ -->
+  <g id="start-node">
+    <rect class="box" x="30" y="10" width="271" height="68" rx="6"/>
+    <text class="label" x="166" y="39">A person in a front-line city</text>
+    <text class="label" x="166" y="63">decides to leave</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Is the person subject to the exit ban?                       -->
+  <!-- ============================================================ -->
+  <g id="q1-decision">
+    <polygon class="box-new" points="166,122 313,214 166,306 19,214"/>
+    <text class="label" x="166" y="189">Subject to</text>
+    <text class="label" x="166" y="213">the exit ban?</text>
+    <text class="detail" x="166" y="233">by default,</text>
+    <text class="detail" x="166" y="253">men aged 20–60</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Not subject to the ban: legal departure                      -->
+  <!-- ============================================================ -->
+  <g id="q1-no-outcome">
+    <rect class="box" x="412" y="182" width="251" height="64" rx="6"/>
+    <text class="label" x="538" y="211">Legal departure</text>
+    <text class="detail" x="538" y="231">choose a city, check savings</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Stress threshold and 30-day cooldown                         -->
+  <!-- ============================================================ -->
+  <g id="q2-decision">
+    <polygon class="box-new" points="166,350 322,434 166,518 10,434"/>
+    <text class="label" x="166" y="417">Stress ≥ 90 and</text>
+    <text class="label" x="166" y="441">no attempt in the</text>
+    <text class="label" x="166" y="465">last 30 days?</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- No attempt: stays, stress +10                                -->
+  <!-- ============================================================ -->
+  <g id="q2-no-outcome">
+    <rect class="box" x="412" y="402" width="251" height="64" rx="6"/>
+    <text class="label" x="538" y="431">Stays in the city</text>
+    <text class="detail" x="538" y="451">stress +10</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Illegal attempt and its success chance                       -->
+  <!-- ============================================================ -->
+  <g id="attempt">
+    <rect class="box-new" x="28" y="562" width="276" height="84" rx="6"/>
+    <text class="label" x="166" y="591">Attempts to leave illegally</text>
+    <text class="detail" x="166" y="611">chance = (0.25 + 0.10 × savings / 500)</text>
+    <text class="detail" x="166" y="631">× (1 − 0.85 × (strictness / 100)<tspan class="sup" baseline-shift="super">1.5</tspan>)</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Success: pays 30% and leaves                                 -->
+  <!-- ============================================================ -->
+  <g id="attempt-success-outcome">
+    <rect class="box" x="412" y="562" width="251" height="84" rx="6"/>
+    <text class="label" x="538" y="591">Leaves</text>
+    <text class="detail" x="538" y="611">pays 30% of savings, then chooses</text>
+    <text class="detail" x="538" y="631">a city and checks savings</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Failure: penalties, stays                                    -->
+  <!-- ============================================================ -->
+  <g id="attempt-failure-outcome">
+    <rect class="box" x="72" y="690" width="189" height="104" rx="6"/>
+    <text class="label" x="166" y="719">Stays in the city</text>
+    <text class="detail" x="166" y="739">loses 39% of savings;</text>
+    <text class="detail" x="166" y="759">stress +40, then +10;</text>
+    <text class="detail" x="166" y="779">mobilization anxiety +20</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Arrows and YES / NO labels                                   -->
+  <!-- ============================================================ -->
+  <g id="arrows">
+    <path class="link" d="M 166,78 L 166,122" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 313,214 L 412,214" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 166,306 L 166,350" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 322,434 L 412,434" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 166,518 L 166,562" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 304,604 L 412,604" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 166,646 L 166,690" marker-end="url(#arrowhead)"/>
+    <text class="ann" x="362" y="204">no</text>
+    <text class="ann" x="367" y="424">no</text>
+    <text class="ann" x="358" y="594">success</text>
+    <text class="ann-start" x="176" y="334">yes</text>
+    <text class="ann-start" x="176" y="546">yes</text>
+    <text class="ann-start" x="176" y="674">failure</text>
+  </g>
+</svg>

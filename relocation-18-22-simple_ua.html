@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Розповідь про модель «Виїзд 18-22»: що відбувається, коли змінюється вік заборони на виїзд.">
+<title>Завтра – вісімнадцять</title>
+<style>
+:root {
+color-scheme: light;
+--canvas: #eef0f4;
+--paper: #fdfdfb;
+--ink: #272b35;
+--muted: #636a7a;
+--accent: #4a5c8a;
+--accent-dark: #33426b;
+--accent-soft: #e7ebf4;
+--line: #cdd2dd;
+--link: #3c5a8e;
+--focus: #9a693d;
+--shadow: 0 18px 48px rgba(45, 52, 75, 0.12);
+}
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; background: var(--canvas); }
+body {
+margin: 0;
+color: var(--ink);
+background:
+radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.78), transparent 28rem),
+var(--canvas);
+font-family: Aptos, Calibri, "Segoe UI", Arial, sans-serif;
+font-size: 19px;
+line-height: 1.6;
+}
+.site-bar {
+width: min(1080px, calc(100% - 32px));
+margin: 20px auto 0;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 14px;
+color: var(--muted);
+font-size: 0.82rem;
+}
+.site-bar > a {
+flex: none;
+color: var(--accent-dark);
+font-weight: 700;
+white-space: nowrap;
+text-decoration: none;
+}
+.site-bar > a:hover { color: var(--link); }
+.site-bar > a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.site-label { flex: 1 1 auto; text-align: center; letter-spacing: 0.04em; }
+.lang-switch {
+display: inline-flex;
+flex: none;
+gap: 3px;
+padding: 3px;
+background: #ffffff;
+border: 1px solid var(--line);
+border-radius: 999px;
+box-shadow: 0 2px 6px rgba(45, 52, 75, 0.10);
+}
+.lang-opt {
+display: inline-flex;
+min-width: 58px;
+min-height: 30px;
+align-items: center;
+justify-content: center;
+padding: 0 13px;
+color: var(--accent-dark);
+background: transparent;
+border-radius: 999px;
+font-size: 0.75rem;
+font-weight: 800;
+letter-spacing: 0.08em;
+line-height: 1.1;
+text-transform: uppercase;
+text-decoration: none;
+transition: background 150ms ease, color 150ms ease;
+}
+.lang-opt:hover { color: var(--accent-dark); background: var(--accent-soft); }
+.lang-opt[aria-current] { color: #ffffff; background: var(--accent); box-shadow: 0 1px 3px rgba(51,66,107,.35); }
+.lang-opt:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+main.document {
+width: min(1080px, calc(100% - 32px));
+margin: 16px auto 34px;
+padding: 64px 76px 80px;
+background: var(--paper);
+border: 1px solid var(--line);
+border-radius: 14px;
+box-shadow: var(--shadow);
+}
+h1, h2, h3 { text-wrap: balance; }
+h1 {
+margin: 0 0 18px;
+color: var(--accent-dark);
+font-family: Georgia, "Times New Roman", serif;
+font-size: clamp(2rem, 4vw, 2.75rem);
+font-weight: 500;
+line-height: 1.12;
+letter-spacing: -0.025em;
+}
+.doc-byline {
+display: grid;
+gap: 2px;
+margin: 0 0 32px;
+padding: 0 0 16px;
+color: var(--muted);
+border-bottom: 1px solid var(--line);
+font-size: 0.85rem;
+line-height: 1.45;
+}
+.doc-byline .byline-name { color: var(--ink); font-size: 0.95rem; font-weight: 700; }
+.doc-byline .byline-copy { margin-top: 4px; font-size: 0.78rem; }
+.doc-byline a { color: var(--link); }
+h2 {
+margin: 46px 0 15px;
+padding-top: 10px;
+color: var(--accent-dark);
+font-size: 1.46rem;
+line-height: 1.25;
+border-top: 1px solid var(--line);
+}
+h3 {
+margin: 30px 0 10px;
+color: var(--accent-dark);
+font-size: 1.13rem;
+line-height: 1.3;
+}
+p { margin: 0 0 0.92em; }
+ul, ol { margin: 0.4em 0 1.05em; padding-left: 1.55em; }
+li { margin: 0.3em 0; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+.model-link { font-weight: 700; }
+.model-link::after { content: "\00a0\25b8"; font-size: 0.86em; }
+strong { color: var(--ink); }
+code {
+padding: 0.1em 0.34em;
+color: var(--accent-dark);
+background: var(--accent-soft);
+border-radius: 4px;
+font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+font-size: 0.84em;
+}
+figure {
+margin: 32px auto 26px;
+padding: 15px;
+background: #ffffff;
+border: 1px solid var(--line);
+border-radius: 11px;
+break-inside: avoid;
+overflow-x: auto;
+}
+figure img,
+figure svg,
+img.diagram {
+display: block;
+width: 100%;
+min-width: 660px;
+height: auto;
+margin: 0 auto;
+}
+figcaption {
+margin-top: 13px;
+color: var(--muted);
+font-size: 0.88rem;
+line-height: 1.45;
+}
+figcaption b, figcaption strong { color: var(--ink); font-weight: 700; }
+.table-wrap { width: 100%; margin: 12px 0 30px; overflow-x: auto; }
+table {
+width: 100%;
+margin: 12px 0 30px;
+border-collapse: collapse;
+font-size: 0.9rem;
+line-height: 1.42;
+}
+thead { background: var(--accent-soft); }
+th, td {
+padding: 10px 11px;
+vertical-align: top;
+text-align: left;
+border: 1px solid var(--line);
+}
+th { color: var(--accent-dark); font-weight: 700; }
+tbody tr:nth-child(even) { background: #f3f5f9; }
+.page-footer {
+width: min(1080px, calc(100% - 32px));
+margin: 0 auto 30px;
+color: var(--muted);
+text-align: center;
+font-size: 0.78rem;
+line-height: 1.5;
+}
+@media (max-width: 760px) {
+body { font-size: 18px; }
+.site-bar { margin-top: 14px; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.site-label { display: none; }
+main.document { width: 100%; margin: 12px 0 0; padding: 36px 20px 56px; border-inline: 0; border-radius: 0; }
+figure { margin-inline: -8px; padding: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+.lang-opt { transition: none; }
+}
+@media print {
+@page { size: A4; margin: 18mm 17mm 20mm; }
+html, body { background: #ffffff; }
+body { color: #000000; font-size: 10.5pt; line-height: 1.42; }
+.site-bar, .page-footer { display: none; }
+main.document { width: auto; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+h1 { color: #000000; font-size: 22pt; }
+.doc-byline { padding: 0; color: #333333; background: transparent; border: 0; }
+h2 { margin-top: 24pt; color: #000000; font-size: 14pt; break-after: avoid; }
+h3 { color: #000000; break-after: avoid; }
+figure { padding: 0; border: 0; overflow: visible; }
+figure img, figure svg, img.diagram { min-width: 0; }
+table { font-size: 8.5pt; break-inside: auto; }
+tr, figure, figcaption { break-inside: avoid; }
+thead { display: table-header-group; }
+a { color: inherit; text-decoration: none; }
+.model-link::after { content: ""; }
+}
+
+.document-figure{margin:32px auto 26px;padding:15px;background:#fff;border:1px solid var(--line);border-radius:11px}
+.figure-label{color:var(--ink);font-weight:700}
+/* type-scale-112 */
+@media screen { html { font-size:112.5%; } }
+</style>
+</head>
+<body>
+  <nav class="site-bar" aria-label="Document navigation">
+    <a href="index_ua.html">← До огляду</a>
+    <span class="site-label">Вступ · Виїзд 18-22</span>
+    <div class="lang-switch" role="group" aria-label="Мова">
+      <a class="lang-opt" href="relocation-18-22-simple_en.html" hreflang="en" lang="en" title="English">EN</a>
+      <a class="lang-opt" href="relocation-18-22-simple_ua.html" hreflang="uk" lang="uk" title="Українська" aria-current="page">UA</a>
+    </div>
+  </nav>
+  <main class="document">
+<h1>Завтра – вісімнадцять</h1>
+<p class="doc-byline">
+<span class="byline-name">Артем Сердюк</span>
+<span class="byline-affil">Державний університет «Житомирська політехніка» · Національний університет «Києво-Могилянська академія» · <a href="mailto:a.serdiuk@ukma.edu.ua">a.serdiuk@ukma.edu.ua</a></span>
+<span class="byline-copy">Грудень 2026 року</span>
+</p>
+<p>Уявіть хлопця з прифронтового міста, якому завтра виповниться вісімнадцять. До серпня 2025 року цей день народження змінив би його можливості: сьогодні він ще міг виїхати з України, а завтра на нього вже поширювалася б заборона, хоча загальний вік мобілізації починався з 25 років. Чи виїхав би він, поки мав таку можливість? Чи вивезли б його батьки? А якби залишився і згодом захотів виїхати, чи спробував би зробити це попри заборону?</p>
+<p>Такі ситуації траплялися насправді. Директори сільських шкіл розповідали про випадки, коли батьки переводили синів-старшокласників на дистанційне навчання й вивозили їх за кордон до досягнення повноліття. Наприкінці серпня 2025 року уряд України дозволив виїжджати за кордон чоловікам віком 18–22 роки, підвищивши нижню вікову межу заборони до 23 років. Це рішення викликало побоювання, що багато молодих чоловіків виїдуть. Ми хотіли дослідити, наскільки масштабним може бути їхній виїзд і як він позначиться на прифронтових містах.</p>
+<p>Для цього ми створили агентну модель – комп’ютерну симуляцію, у якій кожна людина представлена окремим агентом, що діє за простими правилами. Загальні закономірності міграції формуються внаслідок рішень і взаємодій цих агентів. У моделі чотири міста: два прифронтові на сході й два безпечні на заході. На початку в кожному з них по 500 мешканців, чоловіків і жінок порівну, а віковий розподіл відповідає піраміді населення України 2025 року. Кожен має певні заощадження, власне відчуття безпеки, рівень стресу, кількох друзів і родичів.</p>
+<p>Один крок симуляції відповідає одному дню, а кожен прогін триває три роки. У моделі використовуються п’ятирічні вікові групи, тому початкову заборону на виїзд відтворено з 20, а не з 18 років, а нову – з 25, а не з 23.</p>
+<p>Простежмо, як ухвалює рішення молодий чоловік у нашій моделі. Його місто обстрілюють, а інтенсивність бойових дій змінюється з періодом у чотири місяці. Стрес накопичується через небезпеку, фінансові труднощі та від’їзд друзів. Іноді достатньо однієї події, щоб людина замислилася про виїзд: кілька днів обстрілів поспіль, пошкодження житла або від’їзд родини. В інших випадках поступово накопичується вплив кількох чинників. Коли їхня сукупна дія перевищує індивідуальний поріг, людина починає розглядати можливість переїзду.</p>
+<p>Він порівнює інші міста: чи там безпечніше, чи є робота, чи має він там знайомих, чи далеко їхати? Найважливіша для нього безпека. Також йому має вистачити грошей на дорогу. Що вищий рівень стресу, то з меншою сумою грошей він готовий виїхати. При цьому модель не враховує рішення, пов’язані з наближенням дня народження. Рішення про переїзд залежить від стресу та обставин, у яких перебуває людина.</p>
+<p>Якщо молодий чоловік може виїхати, він переїжджає до обраного міста. Якщо на нього поширюється заборона, виникає додатковий стрес через неможливість виїхати. Він зростає, коли друзі, на яких поширюються ті самі обмеження, вже змогли це зробити. З 25 років у чоловіків у моделі виникає ще одна причина стресу – тривога через можливу мобілізацію. Вона посилюється під час інтенсивних бойових дій, а також коли такі побоювання мають друзі. Саму мобілізацію в моделі не відтворено. Обидва чинники можуть підтримувати високий рівень стресу навіть у спокійні дні: як свідчать психологічні дослідження, постійні думки про загрозу можуть подовжувати стресову реакцію організму навіть за відсутності безпосередньої небезпеки.</p>
+<p>За дуже високого рівня стресу людина, на яку поширюється заборона, може спробувати виїхати незаконно. У моделі це пов’язано з витратами й ризиками, а ймовірність успіху залежить від заданих параметрів прикордонного контролю. Успішна спроба зменшує заощадження, а невдала призводить до ще більших фінансових втрат, посилення стресу та тривоги через можливу мобілізацію. Через місяць людина може спробувати знову. Ці механізми ґрунтуються на припущеннях, а не на даних про реальні умови перетину кордону.</p>
+<p>У безпечному місті молодий чоловік шукає роботу, поступово менше сумує за домом, налагоджує нові соціальні зв’язки й згодом може вирішити повернутися. Ці механізми запозичено з нашої попередньої моделі Refugee Relocation, відкаліброваної на даних опитувань українських біженців.</p>
+<p>Ми порівняли п’ять сценаріїв, для кожного з яких провели по 20 прогонів тривалістю три роки:</p>
+<ul>
+<li>Базовий сценарій: заборона на виїзд для чоловіків віком 20–60 років діє протягом усієї симуляції.</li>
+<li>Обмежень на виїзд немає від початку.</li>
+<li>Заборона від початку поширюється лише на чоловіків віком 25–60 років.</li>
+<li>Через півтора року нижня вікова межа заборони підвищується з 20 до 25 років.</li>
+<li>Через півтора року заборону скасовують для всіх.</li>
+</ul>
+<p>За базовим сценарієм населення двох прифронтових міст зменшилося приблизно на третину (32 %). Підвищення нижньої вікової межі заборони до 25 років майже не вплинуло на загальну чисельність населення: вона зменшилася на 34 %, якщо зміну запроваджували від початку, і на 32 %, якщо через півтора року.</p>
+<p>Для чоловіків віком 20–24 роки результати були іншими. За базовим сценарієм їхня кількість зменшилася на 14 %, за умови підвищення вікової межі до 25 років від початку – на 42 %, а через півтора року – на 24 %. Якщо через півтора року заборону скасовували для всіх, чисельність населення міст зменшувалася на 40 %, а за повної відсутності обмежень від початку – на 63 %.</p>
+<figure class="document-figure"><img src="img/men-20-24_ua.png" alt="Чоловіки віком 20–24 роки у двох прифронтових містах за п’ятьма правилами: середнє за 20 прогонами; затінені смуги показують, наскільки різняться прогони. Слайд із презентації «Виїзд 18-22»." loading="lazy"><figcaption><span class="figure-label">Рисунок 1.</span> Чоловіки віком 20–24 роки у двох прифронтових містах за п’ятьма правилами: середнє за 20 прогонами; затінені смуги показують, наскільки різняться прогони. Слайд із презентації «Виїзд 18-22».</figcaption></figure>
+
+<p>Наша презентація мала назву «Виїде багато молоді, але є нюанси». Перший нюанс – масштаб. На початку симуляції в кожному прифронтовому місті було лише близько 10–15 чоловіків віком 20–24 роки. Тому навіть значне зменшення чисельності цієї групи мало позначилося на загальній чисельності населення. Другий нюанс – час. Якщо змінити обмеження пізніше, чисельність населення зменшується не так сильно. Можливо, причина в тому, що нові правила діють менше часу. Окремо ми цього не перевіряли.</p>
+<p>Модель має низку обмежень. Вона не враховує ухвалення рішень на рівні родини, хоча, як свідчать повідомлення директорів шкіл, саме батьки часто вирішують, чи вивозити синів за кордон. У моделі немає реального державного кордону та іншої країни: виїзд із прифронтового міста до безпечного умовно відтворює виїзд за межі території, на якій діють обмеження. Війна в моделі не закінчується, тому ми не можемо дослідити повернення біженців після війни.</p>
+<p>Крім того, через малу кількість молодих чоловіків у кожному місті результати для цієї групи суттєво різняться між прогонами. Зміни їхньої чисельності пов’язані не лише з виїздом, а й із прибуттям з інших міст та переходом людей між віковими групами. Механізми міграції відкалібровано на даних опитувань біженців загалом, а не саме молодих чоловіків, на яких поширюється заборона. Результати моделі ще не порівнювали з даними про фактичну міграцію після серпня 2025 року. Тому вони показують можливі наслідки різних обмежень, а не те, скільки українців виїде за кордон.</p>
+<p>Важливим напрямом розвитку моделі було б врахування рішень на рівні родини, зокрема рішень батьків, чиї сини наближаються до віку, з якого діє заборона. А поки що ви можете самостійно поекспериментувати з моделлю й побачити, як різні обмеження впливають на міграцію, рівень стресу та чисельність населення міст.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr>
+<td>Модель</td>
+<td>Виїзд 18-22 (Relocation 18-22), 2025</td>
+</tr>
+<tr>
+<td>Тип</td>
+<td>Агентна модель: кожна людина ухвалює рішення окремо</td>
+</tr>
+<tr>
+<td>Позначка</td>
+<td>Дослідницька</td>
+</tr>
+<tr>
+<td>Де працює</td>
+<td>NetLogo, у вебпереглядачі</td>
+</tr>
+<tr>
+<td>Що можна змінювати</td>
+<td>На кого і з якого віку поширюється заборона на виїзд; суворість прикордонного контролю в моделі; на кого поширюється тривога через можливу мобілізацію; розмір міст; кількість друзів і родичів</td>
+</tr>
+<tr>
+<td>Що показує екран</td>
+<td>Чотири міста з мешканцями; населення за віком і статтю; стрес чоловіків за віком; спроби виїхати незаконно</td>
+</tr>
+<tr>
+<td>Стан</td>
+<td>Опубліковано на Zenodo і Modeling Commons, 2025; статті немає</td>
+</tr>
+<tr>
+<td>Додаткові матеріали</td>
+<td><a href="model.html">Запустити модель</a> · <a href="relocation-18-22-research-description_ua.html">Опис дослідження</a> · <a href="relocation-18-22-model-description_ua.html">Опис моделі</a> · <a href="https://youtu.be/hCm2TFYY130" target="_blank" rel="noopener">Відео</a> · <a href="https://modelingcommons.org/browse/one_model/7700" target="_blank" rel="noopener">Modeling Commons</a> · <a href="https://doi.org/10.5281/zenodo.17048002" target="_blank" rel="noopener">Zenodo</a></td>
+</tr>
+</tbody>
+</table></div>
+
+</main>
+  <footer class="page-footer">Артем Сердюк · Державний університет «Житомирська політехніка» · Національний університет «Києво-Могилянська академія» · Грудень 2026 року</footer>
+</body>
+</html>

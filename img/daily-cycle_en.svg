@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1139" height="644" viewBox="0 0 1139 644">
+  <defs>
+    <style type="text/css"><![CDATA[
+      .box      { fill: #FFF; stroke: #000; stroke-width: 2; }
+      .box-new  { fill: #F8CECC; stroke: #B85450; stroke-width: 3; }
+      .link     { fill: none; stroke: #000; stroke-width: 2; }
+      .influence{ fill: none; stroke: #000; stroke-width: 2; stroke-dasharray: 7,5; }
+      .label    { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .detail   { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .ann      { font: bold 18px 'Times New Roman', Times, serif; text-anchor: middle;
+                  stroke: #FFF; stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+      .ann-start{ font: bold 18px 'Times New Roman', Times, serif; text-anchor: start;
+                  stroke: #FFF; stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+      .sup      { font-size: 14px; }
+    ]]></style>
+    <!-- Arrowhead: tip lands exactly on the target border (refX = width) -->
+    <marker id="arrowhead" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFF"/>
+
+  <!-- ============================================================ -->
+  <!-- Daily steps: ageing, hostilities, cities, citizens           -->
+  <!-- ============================================================ -->
+  <g id="row-1">
+    <rect class="box-new" x="10" y="10" width="214" height="64" rx="6"/>
+    <text class="label" x="117" y="39">Age agents</text>
+    <text class="detail" x="117" y="59">every 365 days</text>
+    <rect class="box" x="304" y="10" width="214" height="64" rx="6"/>
+    <text class="label" x="411" y="39">Update hostilities</text>
+    <text class="detail" x="411" y="59">every 7 days</text>
+    <rect class="box" x="598" y="10" width="214" height="64" rx="6"/>
+    <text class="label" x="705" y="39">Impact cities</text>
+    <text class="detail" x="705" y="59">damage, recovery</text>
+    <rect class="box" x="892" y="10" width="214" height="64" rx="6"/>
+    <text class="label" x="999" y="39">Impact citizens</text>
+    <text class="detail" x="999" y="59">trauma, recovery, support</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Trigger migration and the two stressors that feed it         -->
+  <!-- ============================================================ -->
+  <g id="trigger">
+    <rect class="box" x="892" y="124" width="214" height="84" rx="6"/>
+    <text class="label" x="999" y="153">Trigger migration</text>
+    <text class="detail" x="999" y="173">combined score</text>
+    <text class="detail" x="999" y="193">vs. threshold</text>
+    <rect class="box-new" x="598" y="110" width="214" height="112" rx="6"/>
+    <text class="label" x="705" y="139">Mobilization</text>
+    <text class="label" x="705" y="163">anxiety and</text>
+    <text class="label" x="705" y="187">exit-ban stress</text>
+    <text class="detail" x="705" y="207">lower the threshold</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Exit-ban check (decision diamond)                            -->
+  <!-- ============================================================ -->
+  <g id="ban-decision">
+    <polygon class="box-new" points="999,258 1129,320 999,382 869,320"/>
+    <text class="label" x="999" y="315">Subject to</text>
+    <text class="label" x="999" y="339">the exit ban?</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Legal relocation and life in the new city                    -->
+  <!-- ============================================================ -->
+  <g id="relocation">
+    <rect class="box" x="598" y="278" width="214" height="84" rx="6"/>
+    <text class="label" x="705" y="307">Evaluate relocation</text>
+    <text class="detail" x="705" y="327">choose a city,</text>
+    <text class="detail" x="705" y="347">check savings</text>
+    <rect class="box" x="304" y="298" width="214" height="44" rx="6"/>
+    <text class="label" x="411" y="327">Leave for chosen city</text>
+    <rect class="box" x="10" y="278" width="214" height="84" rx="6"/>
+    <text class="label" x="117" y="307">Adapt in a new city</text>
+    <text class="detail" x="117" y="327">work, nostalgia,</text>
+    <text class="detail" x="117" y="347">adaptation</text>
+    <rect class="box" x="10" y="458" width="214" height="44" rx="6"/>
+    <text class="label" x="117" y="487">Consider return</text>
+    <rect class="box" x="304" y="458" width="214" height="44" rx="6"/>
+    <text class="label" x="411" y="487">Return home</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Illegal attempt and its outcomes                             -->
+  <!-- ============================================================ -->
+  <g id="illegal-branch">
+    <rect class="box-new" x="892" y="426" width="214" height="108" rx="6"/>
+    <text class="label" x="999" y="455">Try to leave</text>
+    <text class="label" x="999" y="479">illegally</text>
+    <text class="detail" x="999" y="499">if stress ≥ 90, at most</text>
+    <text class="detail" x="999" y="519">once in 30 days</text>
+    <rect class="box" x="892" y="590" width="214" height="44" rx="6"/>
+    <text class="label" x="999" y="619">Stays in the city</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Arrows (drawn after all shapes) and their labels             -->
+  <!-- ============================================================ -->
+  <g id="arrows">
+    <path class="link" d="M 224,42 L 304,42" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 518,42 L 598,42" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 812,42 L 892,42" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 999,74 L 999,124" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 812,166 L 892,166" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 999,208 L 999,258" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 869,320 L 812,320" marker-end="url(#arrowhead)"/>
+    <text class="ann" x="840" y="310">no</text>
+    <path class="link" d="M 999,382 L 999,426" marker-end="url(#arrowhead)"/>
+    <text class="ann-start" x="1009" y="410">yes</text>
+    <path class="link" d="M 892,480 L 705,480 L 705,362" marker-end="url(#arrowhead)"/>
+    <text class="ann" x="818" y="470">success</text>
+    <path class="link" d="M 999,534 L 999,590" marker-end="url(#arrowhead)"/>
+    <text class="ann-start" x="1009" y="557">failure or</text>
+    <text class="ann-start" x="1009" y="579">no attempt</text>
+    <path class="link" d="M 598,320 L 518,320" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 304,320 L 224,320" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 117,362 L 117,458" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 224,480 L 304,480" marker-end="url(#arrowhead)"/>
+  </g>
+</svg>

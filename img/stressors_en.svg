@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1103" height="558" viewBox="0 0 1103 558">
+  <defs>
+    <style type="text/css"><![CDATA[
+      .box      { fill: #FFF; stroke: #000; stroke-width: 2; }
+      .box-new  { fill: #F8CECC; stroke: #B85450; stroke-width: 3; }
+      .link     { fill: none; stroke: #000; stroke-width: 2; }
+      .influence{ fill: none; stroke: #000; stroke-width: 2; stroke-dasharray: 7,5; }
+      .label    { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .detail   { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .ann      { font: bold 18px 'Times New Roman', Times, serif; text-anchor: middle;
+                  stroke: #FFF; stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+      .ann-start{ font: bold 18px 'Times New Roman', Times, serif; text-anchor: start;
+                  stroke: #FFF; stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+      .sup      { font-size: 14px; }
+    ]]></style>
+    <!-- Arrowhead: tip lands exactly on the target border (refX = width) -->
+    <marker id="arrowhead" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFF"/>
+
+  <!-- ============================================================ -->
+  <!-- What raises each stressor (dashed = influence)               -->
+  <!-- ============================================================ -->
+  <g id="inputs">
+    <ellipse class="box" cx="118" cy="44" rx="108" ry="34"/>
+    <text class="detail" x="118" y="39">Intensity of</text>
+    <text class="detail" x="118" y="59">hostilities</text>
+    <ellipse class="box" cx="118" cy="128" rx="108" ry="34"/>
+    <text class="detail" x="118" y="123">Friends’ anxiety</text>
+    <text class="detail" x="118" y="143">above 50: ×1.2</text>
+    <ellipse class="box" cx="118" cy="212" rx="108" ry="34"/>
+    <text class="detail" x="118" y="207">Failed illegal</text>
+    <text class="detail" x="118" y="227">attempt: +20</text>
+    <ellipse class="box" cx="118" cy="326" rx="108" ry="34"/>
+    <text class="detail" x="118" y="321">Wants to leave:</text>
+    <text class="detail" x="118" y="341">×1.5</text>
+    <ellipse class="box" cx="118" cy="410" rx="108" ry="34"/>
+    <text class="detail" x="118" y="405">Friends’ stress</text>
+    <text class="detail" x="118" y="425">above 60: ×1.2</text>
+    <ellipse class="box" cx="118" cy="504" rx="108" ry="44"/>
+    <text class="detail" x="118" y="489">Friends under the ban</text>
+    <text class="detail" x="118" y="509">now in a safe city:</text>
+    <text class="detail" x="118" y="529">+0.1 each</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- The two stressors added in Relocation 18-22                  -->
+  <!-- ============================================================ -->
+  <g id="stressors">
+    <rect class="box-new" x="296" y="86" width="211" height="84" rx="6"/>
+    <text class="label" x="402" y="115">Mobilization anxiety</text>
+    <text class="detail" x="402" y="135">men aged 25–60</text>
+    <text class="detail" x="402" y="155">in a front-line city</text>
+    <rect class="box-new" x="296" y="368" width="211" height="84" rx="6"/>
+    <text class="label" x="402" y="397">Exit-ban stress</text>
+    <text class="detail" x="402" y="417">people under the ban</text>
+    <text class="detail" x="402" y="437">in a front-line city</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Where the stressors act                                      -->
+  <!-- ============================================================ -->
+  <g id="effects">
+    <rect class="box" x="617" y="227" width="203" height="84" rx="6"/>
+    <text class="label" x="718" y="256">Stress level</text>
+    <text class="detail" x="718" y="276">≥ 90: an illegal attempt</text>
+    <text class="detail" x="718" y="296">becomes possible</text>
+    <rect class="box" x="890" y="227" width="203" height="84" rx="6"/>
+    <text class="label" x="992" y="256">Considering a move</text>
+    <text class="detail" x="992" y="276">combined score vs.</text>
+    <text class="detail" x="992" y="296">movement threshold</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Arrows: weights into stress, threshold effects               -->
+  <!-- ============================================================ -->
+  <g id="arrows">
+    <path class="influence" d="M 226,44 L 296,103" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 226,128 L 296,128" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 226,212 L 296,153" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 226,326 L 296,385" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 226,410 L 296,410" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 226,504 L 296,438" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 507,106 L 992,106 L 992,227" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 507,150 L 718,150 L 718,227" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 507,432 L 992,432 L 992,311" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 507,388 L 718,388 L 718,311" marker-end="url(#arrowhead)"/>
+    <text class="ann" x="613" y="138">0.3</text>
+    <text class="ann" x="613" y="412">0.4</text>
+    <text class="ann" x="855" y="96">&gt; 70: threshold −30%</text>
+    <text class="ann" x="855" y="454">&gt; 60: threshold −40%,</text>
+    <text class="ann" x="855" y="476">score increases</text>
+  </g>
+</svg>

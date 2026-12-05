@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Research description of Relocation 18-22: how exit restrictions and their timing affect the population of front-line cities.">
+  <title>Relocation 18-22 · Research description</title>
+  <style>
+:root {
+  color-scheme: light;
+  --page: #eef0f4;
+  --paper: #fdfdfb;
+  --ink: #272b35;
+  --muted: #636a7a;
+  --accent: #4a5c8a;
+  --accent-dark: #33426b;
+  --line: #cdd2dd;
+  --soft: #eef1f7;
+  --link: #3c5a8e;
+  --accent-soft: #e7ebf4;
+}
+* { box-sizing: border-box; }
+html { min-width: 320px; background: var(--page); }
+body {
+  margin: 0;
+  padding: 42px 22px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.70), transparent 30rem),
+    var(--page);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.62;
+}
+article.document {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  padding: clamp(38px, 7vw, 74px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(45, 52, 75, 0.10);
+}
+h1, h2, h3 {
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+h1 {
+  margin: 0 0 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+h2 {
+  margin: 2.3em 0 0.65em;
+  color: var(--accent-dark);
+  font-size: 1.34rem;
+  font-weight: 750;
+  letter-spacing: -0.012em;
+}
+h3 { margin: 1.8em 0 0.55em; color: #3a4258; font-size: 1.08rem; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.45em; }
+li { margin: 0.26em 0; }
+a { color: var(--link); text-underline-offset: 0.14em; }
+.document-meta {
+  margin: 0 0 24px;
+  padding-left: 13px;
+  color: var(--muted);
+  border-left: 3px solid var(--accent);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+code {
+  padding: 0.12em 0.34em;
+  color: #33426b;
+  background: #eef1f7;
+  border-radius: 4px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.83em;
+}
+.document-figure {
+  margin: 22px 0 28px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  break-inside: avoid;
+  overflow-x: auto;
+}
+.document-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.document-figure img.diagram { min-width: 680px; }
+figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.figure-label { color: var(--accent-dark); font-weight: 750; }
+.table-caption { color: var(--muted); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 0.86rem; }
+.table-wrap { width: 100%; margin: 20px 0 28px; overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.table-wrap--wide table { min-width: 1050px; }
+th, td { padding: 11px 12px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+th { color: var(--accent-dark); background: var(--soft); font-weight: 750; }
+tbody tr:nth-child(even) td { background: #f8f9fc; }
+@media (max-width: 640px) {
+  body { padding: 14px; font-size: 18px; }
+  article.document { padding: 30px 20px; border-radius: 13px; }
+  .document-figure { margin-inline: -8px; padding: 9px; }
+}
+@media print {
+  @page { size: A4; margin: 18mm; }
+  html, body { background: #ffffff; }
+  body { padding: 0; color: #000000; font-size: 10.5pt; }
+  article.document { width: auto; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+  h2, h3 { break-after: avoid; }
+  .document-figure { padding: 0; border: 0; overflow: visible; }
+  .document-figure img.diagram { min-width: 0; }
+  a { color: inherit; text-decoration: none; }
+}
+  .site-bar { width:min(1080px,calc(100% - 32px)); margin:20px auto 0; display:flex; align-items:center; justify-content:space-between; gap:14px; font-size:.9rem; }
+.site-bar > a { color:var(--accent); font-weight:700; white-space:nowrap; text-decoration:none; }
+.site-bar > a:hover { text-decoration:underline; }
+.site-bar .lang-switch { display:inline-flex; gap:3px; padding:3px; background:#fff; border:1px solid var(--line); border-radius:999px; }
+.site-bar .lang-opt { display:inline-flex; min-width:58px; min-height:30px; align-items:center; justify-content:center; padding:0 13px; color:var(--accent); border-radius:999px; font-size:.75rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; }
+.site-bar .lang-opt:hover { background:var(--accent-soft); }
+.site-bar .lang-opt[aria-current] { color:#fff; background:var(--accent); }
+@media print { .site-bar { display:none; } }
+
+.doc-byline{display:block;margin:0 0 26px;color:var(--muted);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:.88rem;line-height:1.5;padding-left:13px;border-left:3px solid var(--accent)}
+/* type-scale-112 */
+@media screen { html { font-size:112.5%; } }
+</style>
+</head>
+<body>
+<nav class="site-bar" aria-label="Document navigation">
+    <a href="index.html">← Overview</a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <a class="lang-opt" href="relocation-18-22-research-description_en.html" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+      <a class="lang-opt" href="relocation-18-22-research-description_ua.html" hreflang="uk" lang="uk" title="Українська">UA</a>
+    </div>
+  </nav>
+  <article class="document">
+<h1>Relocation 18-22 · Research description</h1>
+<p class="doc-byline">Artem Serdyuk · Zhytomyr Polytechnic State University · National University of Kyiv-Mohyla Academy · <a href="mailto:a.serdiuk@ukma.edu.ua">a.serdiuk@ukma.edu.ua</a> · December 2026</p>
+<p><strong>The problem.</strong> In late August 2025, the Ukrainian government allowed men aged 18–22 to leave the country. The decision raised concerns about a large outflow of young men, but its potential scale and impact on front-line cities were unclear.</p>
+<p><strong>The question.</strong> How do different exit restrictions and the timing of their introduction or removal affect the population of front-line cities, particularly young men?</p>
+<p><strong>The method.</strong> An agent-based model of four cities, in which individuals decide whether to stay, leave or return under the influence of stress. Five policy scenarios were compared, with 20 three-year simulation runs per scenario.</p>
+<p><strong>Results.</strong> Changing the lower age limit of the exit ban substantially affects the number of men aged 20–24 remaining in front-line cities but has little effect on their total population. Lifting restrictions entirely has a much larger impact.</p>
+<h2>1. The problem</h2>
+<p>Before August 2025, exit restrictions in Ukraine applied to men aged 18–60, while the general mobilization age started at 25. A survey of 246 rural school directors from 21 regions, published by Vladyslav Greziev on X in August 2025, highlighted one consequence of this difference. Fifty-three percent of the directors reported cases of parents transferring boys in grades 9–11 to distance or external study during the school year and subsequently taking them abroad. According to the survey, 12% of boys in these grades had been taken abroad in this way. Most directors attributed this to parents’ concerns that their sons would soon become subject to exit restrictions.</p>
+<p>The decision of August 2025 lifted the ban for men aged 18–22 but left a gap between the lower age limits for exit restrictions and mobilization. It also raised a question: how many young men might leave, and how would this affect front-line cities? Observational data can describe migration under the policies actually implemented. Simulation allows us to explore alternative policies under comparable conditions.</p>
+<h2>2. Theoretical framework</h2>
+<p>The model treats migration as a response to stress and draws on four theoretical approaches.</p>
+<p><strong>Transactional theory of stress.</strong> Richard S. Lazarus and Susan Folkman distinguish between two stages of appraisal: assessing whether a situation represents a threat, loss or challenge, and assessing the resources and options available to cope with it (Lazarus and Folkman, 1984). The same event can therefore produce different levels of stress in different people.</p>
+<p><strong>Conservation of resources theory.</strong> Stevan E. Hobfoll argues that stress arises from actual or threatened resource loss, or from a failure to gain resources after investing effort (Hobfoll, 1989). Resources include material possessions, employment, legal status, freedom of movement, personal qualities, energy, health and social support. Losses have a greater impact than gains and can trigger further losses.</p>
+<p><strong>Perseverative cognition hypothesis.</strong> Jos F. Brosschot and colleagues argue that worry and rumination can prolong physiological stress responses before and after a threatening event, even when the person is not consciously dwelling on the threat (Brosschot, Gerin and Thayer, 2006). Stress can therefore remain high during periods of relative calm.</p>
+<p><strong>Prospect theory.</strong> Daniel Kahneman and Amos Tversky argue that losses carry more weight than equivalent gains (Kahneman and Tversky, 1979). The model uses this principle to represent decisions about returning home.</p>
+<p>The distinctive feature of this study is that exit restrictions and the possibility of mobilization are treated as sources of stress in their own right, rather than simply constraints on behavior. Restrictions deprive people of a resource: freedom of movement. From age 25, men may also experience anxiety about being mobilized. In the model, these two stressors can sustain high levels of stress and lead to attempts to leave illegally.</p>
+<h2>3. Research questions</h2>
+<p>The study addresses four questions, as listed in the Zenodo README:</p>
+<ol type="1">
+<li>How do different border control policies affect wartime migration?</li>
+<li>How does the timing of policy changes affect population displacement?</li>
+<li>How do exit restrictions affect young men, represented in the model by the 20–24 age group?</li>
+<li>What are the long-term demographic consequences of different border control policies?</li>
+</ol>
+<p>The study is exploratory: no hypotheses about the expected results were recorded before the experiment.</p>
+<h2>4. Method</h2>
+<p>The model extends the author’s Refugee Relocation model (<a href="https://doi.org/10.5281/zenodo.15823652" class="uri">https://doi.org/10.5281/zenodo.15823652</a>). Its mechanisms for stress, destination choice, adaptation and return were calibrated using survey data from Ukrainian refugees.</p>
+<p>The model contains four cities: two front-line cities in the east and two safe cities in the west. Each agent has a gender and age, with the age distributions based on Ukraine’s 2025 population pyramid. Agents subject to exit restrictions cannot legally leave a front-line city. At high levels of stress, they may attempt to leave illegally; the probability of success depends on the modeled strictness of border control. Agents of mobilization age living in front-line cities also experience anxiety about being mobilized. One simulation step represents one day, and the war continues throughout the experiment. Further details are provided in the model description.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Exit ban for men</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td>Aged 20 to 60, for the whole run</td>
+</tr>
+<tr>
+<td>No restrictions</td>
+<td>None</td>
+</tr>
+<tr>
+<td>25–60 from the start</td>
+<td>Aged 25 to 60, for the whole run</td>
+</tr>
+<tr>
+<td>Raise to 25 at day 550</td>
+<td>Aged 20 to 60; from day 550, aged 25 to 60</td>
+</tr>
+<tr>
+<td>Lift restrictions at day 550</td>
+<td>Aged 20 to 60; from day 550, none</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="document-figure"><img src="img/total-population_en.png" alt="Change in the total population of the two front-line cities in the five scenarios: mean of 20 runs, with bands of ±1 standard deviation. The dashed line marks the policy change on day 550." loading="lazy"><figcaption><span class="figure-label">Figure 1.</span> Change in the total population of the two front-line cities in the five scenarios: mean of 20 runs, with bands of ±1 standard deviation. The dashed line marks the policy change on day 550.</figcaption></figure>
+<figure class="document-figure"><img src="img/men-20-24_en.png" alt="Change in the number of men aged 20–24 in the two front-line cities in the five scenarios: mean of 20 runs, with bands of ±1 standard deviation." loading="lazy"><figcaption><span class="figure-label">Figure 2.</span> Change in the number of men aged 20–24 in the two front-line cities in the five scenarios: mean of 20 runs, with bands of ±1 standard deviation.</figcaption></figure>
+
+<p>Because the model uses five-year age groups, the August 2025 policy change is represented approximately by raising the lower age limit of the exit ban from 20 to 25.</p>
+<p>Each scenario starts with four cities of 500 residents, five friends and relatives per person, and border control set to 50. Each scenario was simulated 20 times for 1,095 days (three years). On days 1, 365, 730 and 1,095, we recorded two indicators: the total population of the two front-line cities (approximately 1,000 at the start) and the number of men aged 20–24 living there (approximately 10–15 per city at the start). The figures were generated using an R script published alongside the data.</p>
+<h2>5. Results</h2>
+<p><em>Table 1.</em> <strong>Percentage change in population between days 1 and 1,095 in the two front-line cities. Mean of 20 runs (standard deviation, in percentage points).</strong></p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Total population</th>
+<th>Men aged 20–24</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline (ban 20–60)</td>
+<td>−32.1% (3.6)</td>
+<td>−13.7% (15.5)</td>
+</tr>
+<tr>
+<td>Raise to 25 at day 550</td>
+<td>−32.3% (2.8)</td>
+<td>−23.5% (15.0)</td>
+</tr>
+<tr>
+<td>25–60 from the start</td>
+<td>−34.1% (2.5)</td>
+<td>−42.3% (10.6)</td>
+</tr>
+<tr>
+<td>Lift restrictions at day 550</td>
+<td>−40.3% (3.5)</td>
+<td>−29.2% (14.4)</td>
+</tr>
+<tr>
+<td>No restrictions</td>
+<td>−62.8% (3.5)</td>
+<td>−56.9% (11.8)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Q1. Border control policies.</strong> Whether exit restrictions are in place has a much greater impact on total population than their lower age limit. With no restrictions throughout the simulation, the front-line cities lost almost two-thirds of their population. With restrictions in place throughout, the decline was approximately one-third. Lifting restrictions halfway through the simulation produced an intermediate outcome, with a decline of 40.3%. The strictness of border control was held constant, so its separate effect was not assessed.</p>
+<p><strong>Q2. Timing.</strong> Policy changes introduced later had a smaller effect than the same policies in place from the start. Raising the lower age limit to 25 on day 550 resulted in a 23.5% decline in the number of young men, compared with 42.3% when the limit was 25 from the start. Lifting the ban on day 550 resulted in a total population decline of 40.3%, compared with 62.8% when there was no ban throughout the simulation. One possible explanation is that later policy changes have less time to take effect, although this mechanism was not tested separately.</p>
+<p><strong>Q3. Young men.</strong> Raising the lower age limit from 20 to 25 at the start of the simulation approximately tripled the decline in the number of men aged 20–24, from 13.7% to 42.3%. The decline in total population changed very little: from 32.1% to 34.1%. Young men constitute a small demographic group, so a large relative decline in their number has a limited impact on total population. As the title of our presentation put it, many young people will leave, but there are nuances.</p>
+<p><strong>Q4. Long-term consequences.</strong> Three years of simulated time are insufficient to assess long-term demographic consequences. However, two patterns emerge. Across all five scenarios, most of the overall population decline occurs during the first year, after which the curves flatten. Where young men are allowed to leave from the start, their numbers also decline most sharply during the first year. Under continued restrictions, their numbers decline more gradually throughout the three years, with illegal departures and ageing contributing to the change.</p>
+<h3>Limitations</h3>
+<p>The model does not represent decision-making at the household level. In the school survey, parents decided to take their sons abroad; in the model, individuals make decisions independently.</p>
+<p>The model represents an abstract environment of four cities, without an actual border or foreign country. It cannot address return migration after the war because the war never ends in the simulation.</p>
+<p>Each front-line city initially has only about 10–15 men aged 20–24. Results for this group vary considerably between runs, with standard deviations of approximately 11–16 percentage points. Population counts reflect arrivals as well as departures, and the size of the young male population also changes as people age into or out of the group. These changes must not be interpreted as the proportion of individuals who have left.</p>
+<p>The weights assigned to migration motives are based on surveys of refugees in general, not specifically young men subject to exit restrictions. The model has not been validated against actual migration data following the August 2025 policy change. Its results illustrate possible effects of alternative policies rather than predict how many Ukrainians will leave.</p>
+<h2>6. Research status and outputs</h2>
+<p>The model, five scenario files, data and R script are published on Zenodo (<a href="https://doi.org/10.5281/zenodo.17048002" class="uri">https://doi.org/10.5281/zenodo.17048002</a>). The model is also available on Modeling Commons (model 7700). The results were presented in a Ukrainian-language talk available online (<a href="https://youtu.be/hCm2TFYY130" class="uri">https://youtu.be/hCm2TFYY130</a>). No research paper has been published.</p>
+<p>Several questions remain open. How do families make migration decisions when one member is subject to exit restrictions? How does the strictness of border control affect destination choices and overall migration? Are the patterns observed in the model consistent with actual border-crossing data after August 2025?</p>
+<h2>References</h2>
+<p>Brosschot, J. F., Gerin, W., &amp; Thayer, J. F. (2006). The perseverative cognition hypothesis: A review of worry, prolonged stress-related physiological activation, and health. <em>Journal of Psychosomatic Research</em>, 60(2), 113–124.</p>
+<p>Greziev, V. <span class="citation" data-cites="hypnomez13">[@hypnomez13]</span>. (2025, August). [Post on the survey of rural school directors]. X. <a href="https://x.com/hypnomez13/status/1960620182109323303" class="uri">https://x.com/hypnomez13/status/1960620182109323303</a></p>
+<p>Hobfoll, S. E. (1989). Conservation of resources: A new attempt at conceptualizing stress. <em>American Psychologist</em>, 44(3), 513–524.</p>
+<p>Kahneman, D., &amp; Tversky, A. (1979). Prospect theory: An analysis of decision under risk. <em>Econometrica</em>, 47(2), 263–291.</p>
+<p>Lazarus, R. S., &amp; Folkman, S. (1984). <em>Stress, appraisal, and coping</em>. Springer.</p>
+<p>Serdyuk, A. (2025). <em>Relocation 18-22</em> [Model, data and scripts]. Zenodo. <a href="https://doi.org/10.5281/zenodo.17048002" class="uri">https://doi.org/10.5281/zenodo.17048002</a></p>
+
+  </article>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1182" height="558" viewBox="0 0 1182 558">
+  <defs>
+    <style type="text/css"><![CDATA[
+      .box      { fill: #FFF; stroke: #000; stroke-width: 2; }
+      .box-new  { fill: #F8CECC; stroke: #B85450; stroke-width: 3; }
+      .link     { fill: none; stroke: #000; stroke-width: 2; }
+      .influence{ fill: none; stroke: #000; stroke-width: 2; stroke-dasharray: 7,5; }
+      .label    { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .detail   { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .ann      { font: bold 18px 'Times New Roman', Times, serif; text-anchor: middle;
+                  stroke: #FFF; stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+      .ann-start{ font: bold 18px 'Times New Roman', Times, serif; text-anchor: start;
+                  stroke: #FFF; stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+      .sup      { font-size: 14px; }
+    ]]></style>
+    <!-- Arrowhead: tip lands exactly on the target border (refX = width) -->
+    <marker id="arrowhead" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFF"/>
+
+  <!-- ============================================================ -->
+  <!-- What raises each stressor (dashed = influence)               -->
+  <!-- ============================================================ -->
+  <g id="inputs">
+    <ellipse class="box" cx="126" cy="44" rx="116" ry="34"/>
+    <text class="detail" x="126" y="39">Інтенсивність</text>
+    <text class="detail" x="126" y="59">бойових дій</text>
+    <ellipse class="box" cx="126" cy="128" rx="116" ry="34"/>
+    <text class="detail" x="126" y="123">Тривога друзів</text>
+    <text class="detail" x="126" y="143">понад 50: ×1,2</text>
+    <ellipse class="box" cx="126" cy="212" rx="116" ry="34"/>
+    <text class="detail" x="126" y="207">Невдала спроба</text>
+    <text class="detail" x="126" y="227">незаконного виїзду: +20</text>
+    <ellipse class="box" cx="126" cy="326" rx="116" ry="34"/>
+    <text class="detail" x="126" y="321">Бажання виїхати:</text>
+    <text class="detail" x="126" y="341">×1,5</text>
+    <ellipse class="box" cx="126" cy="410" rx="116" ry="34"/>
+    <text class="detail" x="126" y="405">Стрес друзів</text>
+    <text class="detail" x="126" y="425">понад 60: ×1,2</text>
+    <ellipse class="box" cx="126" cy="504" rx="116" ry="44"/>
+    <text class="detail" x="126" y="489">Друзі під забороною,</text>
+    <text class="detail" x="126" y="509">які вже в безпечному</text>
+    <text class="detail" x="126" y="529">місті: +0,1 за кожного</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- The two stressors added in Relocation 18-22                  -->
+  <!-- ============================================================ -->
+  <g id="stressors">
+    <rect class="box-new" x="312" y="74" width="228" height="108" rx="6"/>
+    <text class="label" x="426" y="103">Тривога через</text>
+    <text class="label" x="426" y="127">можливу мобілізацію</text>
+    <text class="detail" x="426" y="147">чоловіки 25–60 років</text>
+    <text class="detail" x="426" y="167">у прифронтовому місті</text>
+    <rect class="box-new" x="312" y="356" width="228" height="108" rx="6"/>
+    <text class="label" x="426" y="385">Стрес через</text>
+    <text class="label" x="426" y="409">заборону на виїзд</text>
+    <text class="detail" x="426" y="429">ті, на кого діє заборона,</text>
+    <text class="detail" x="426" y="449">у прифронтовому місті</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Where the stressors act                                      -->
+  <!-- ============================================================ -->
+  <g id="effects">
+    <rect class="box" x="650" y="227" width="226" height="84" rx="6"/>
+    <text class="label" x="763" y="256">Рівень стресу</text>
+    <text class="detail" x="763" y="276">≥ 90: стає можливою спроба</text>
+    <text class="detail" x="763" y="296">незаконного виїзду</text>
+    <rect class="box" x="946" y="227" width="226" height="84" rx="6"/>
+    <text class="label" x="1059" y="256">Розгляд переїзду</text>
+    <text class="detail" x="1059" y="276">сумарна оцінка</text>
+    <text class="detail" x="1059" y="296">і поріг рішення</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Arrows: weights into stress, threshold effects               -->
+  <!-- ============================================================ -->
+  <g id="arrows">
+    <path class="influence" d="M 242,44 L 312,103" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 242,128 L 312,128" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 242,212 L 312,153" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 242,326 L 312,385" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 242,410 L 312,410" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 242,504 L 312,438" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 540,106 L 1059,106 L 1059,227" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 540,150 L 763,150 L 763,227" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 540,432 L 1059,432 L 1059,311" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 540,388 L 763,388 L 763,311" marker-end="url(#arrowhead)"/>
+    <text class="ann" x="652" y="138">0,3</text>
+    <text class="ann" x="652" y="412">0,4</text>
+    <text class="ann" x="911" y="96">&gt; 70: поріг −30 %</text>
+    <text class="ann" x="911" y="454">&gt; 60: поріг −40 %,</text>
+    <text class="ann" x="911" y="476">оцінка зростає</text>
+  </g>
+</svg>
