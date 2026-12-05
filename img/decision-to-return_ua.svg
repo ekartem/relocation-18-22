@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1011" height="692" viewBox="0 0 1011 692">
+  <defs>
+    <style type="text/css"><![CDATA[
+      .box      { fill: #FFF; stroke: #000; stroke-width: 2; }
+      .box-new  { fill: #CCC; stroke: #000; stroke-width: 3; }
+      .link     { fill: none; stroke: #000; stroke-width: 2; }
+      .influence{ fill: none; stroke: #000; stroke-width: 2; stroke-dasharray: 7,5; }
+      .label    { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .node     { font: 18px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .detail   { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .ann      { font: bold 18px 'Times New Roman', Times, serif; text-anchor: middle;
+                  stroke: #FFF; stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+    ]]></style>
+    <!-- Arrowhead: tip lands exactly on the target border (refX = width) -->
+    <marker id="arrowhead" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFF"/>
+
+  <!-- ============================================================ -->
+  <!-- Push factors (toward returning home)                         -->
+  <!-- ============================================================ -->
+  <g id="push">
+    <text class="label" x="147" y="29">Виштовхувальні чинники</text>
+    <ellipse class="box" cx="147" cy="92" rx="122" ry="34"/>
+    <text class="node" x="147" y="87">Скрутне матеріальне</text>
+    <text class="node" x="147" y="109">становище</text>
+    <ellipse class="box" cx="147" cy="184" rx="56" ry="34"/>
+    <text class="node" x="147" y="190">Безробіття</text>
+    <ellipse class="box" cx="147" cy="276" rx="71" ry="34"/>
+    <text class="node" x="147" y="282">Туга за домом</text>
+    <ellipse class="box" cx="147" cy="368" rx="65" ry="34"/>
+    <text class="node" x="147" y="363">Слабка</text>
+    <text class="node" x="147" y="385">адаптація</text>
+    <ellipse class="box" cx="147" cy="460" rx="49" ry="34"/>
+    <text class="node" x="147" y="455">Рівень</text>
+    <text class="node" x="147" y="477">стресу</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Anchoring factors and exit-ban stress (new) set the threshold -->
+  <!-- ============================================================ -->
+  <g id="anchor">
+    <text class="label" x="520" y="29">Утримувальні чинники</text>
+    <ellipse class="box" cx="424" cy="92" rx="84" ry="34"/>
+    <text class="node" x="424" y="87">Економічний</text>
+    <text class="node" x="424" y="109">стан</text>
+    <ellipse class="box" cx="622" cy="92" rx="90" ry="34"/>
+    <text class="node" x="622" y="87">Друзі й родичі</text>
+    <text class="node" x="622" y="109">поруч</text>
+    <ellipse class="box-new" cx="887" cy="70" rx="63" ry="34"/>
+    <text class="node" x="887" y="65">Заборона</text>
+    <text class="node" x="887" y="87">на виїзд</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Threshold, evaluation, funds check, outcome                  -->
+  <!-- ============================================================ -->
+  <g id="decision">
+    <rect class="box" x="437" y="188" width="167" height="44" rx="6"/>
+    <text class="label" x="520" y="217">Поріг рішення</text>
+    <rect class="box" x="413" y="288" width="214" height="84" rx="6"/>
+    <text class="label" x="520" y="317">Оцінка повернення</text>
+    <text class="detail" x="520" y="337">сумарна оцінка</text>
+    <text class="detail" x="520" y="357">проти порогу рішення</text>
+    <rect class="box" x="504" y="478" width="253" height="84" rx="6"/>
+    <text class="label" x="630" y="507">Перевірка коштів</text>
+    <text class="detail" x="630" y="527">кошти + виплата на повернення</text>
+    <text class="detail" x="630" y="547">&gt; вартість переїзду</text>
+    <rect class="box" x="294" y="638" width="153" height="44" rx="6"/>
+    <text class="label" x="370" y="667">Залишається</text>
+    <rect class="box" x="681" y="638" width="159" height="44" rx="6"/>
+    <text class="label" x="760" y="667">Повертається</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Pull factors (toward returning home)                         -->
+  <!-- ============================================================ -->
+  <g id="pull">
+    <text class="label" x="887" y="167">Притягувальні чинники</text>
+    <ellipse class="box" cx="887" cy="230" rx="74" ry="34"/>
+    <text class="node" x="887" y="225">Економічні</text>
+    <text class="node" x="887" y="247">очікування</text>
+    <ellipse class="box" cx="887" cy="322" rx="86" ry="34"/>
+    <text class="node" x="887" y="317">Очікування</text>
+    <text class="node" x="887" y="339">щодо безпеки</text>
+    <ellipse class="box" cx="887" cy="414" rx="73" ry="34"/>
+    <text class="node" x="887" y="409">Соціальні</text>
+    <text class="node" x="887" y="431">очікування</text>
+    <ellipse class="box" cx="887" cy="506" rx="81" ry="34"/>
+    <text class="node" x="887" y="501">Відновлення</text>
+    <text class="node" x="887" y="523">житла</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Arrows (solid = flow, dashed = influence) and weights        -->
+  <!-- ============================================================ -->
+  <g id="arrows">
+    <path class="influence" d="M 196,123 L 454,288" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 194,202 L 413,288" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 215,286 L 413,315" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 211,362 L 413,341" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 191,445 L 413,367" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 823,247 L 627,301" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 801,324 L 627,328" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 821,399 L 627,354" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 834,480 L 608,372" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 450,124 L 503,188" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 594,124 L 539,188" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 836,90 L 578,188" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 520,232 L 520,288" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 460,372 L 377,638" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 560,372 L 630,402 L 630,478" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 590,562 L 420,638" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 670,562 L 740,638" marker-end="url(#arrowhead)"/>
+    <text class="ann" x="299" y="181">0,1</text>
+    <text class="ann" x="282" y="229">1</text>
+    <text class="ann" x="294" y="289">0,1</text>
+    <text class="ann" x="292" y="345">0,1</text>
+    <text class="ann" x="280" y="406">0,2</text>
+    <text class="ann" x="745" y="261">0,40</text>
+    <text class="ann" x="731" y="318">0,37</text>
+    <text class="ann" x="744" y="373">0,00</text>
+    <text class="ann" x="743" y="429">0,16</text>
+    <text class="ann" x="442" y="162">0,002</text>
+    <text class="ann" x="593" y="162">0,1</text>
+    <text class="ann" x="758" y="111">×1,2</text>
+    <text class="ann" x="365" y="487">Нижче</text>
+    <text class="ann" x="365" y="509">порогу</text>
+    <text class="ann" x="589" y="426">Вище</text>
+    <text class="ann" x="589" y="448">порогу</text>
+    <text class="ann" x="455" y="595">Бракує</text>
+    <text class="ann" x="455" y="617">коштів</text>
+    <text class="ann" x="761" y="595">Коштів</text>
+    <text class="ann" x="761" y="617">достатньо</text>
+  </g>
+</svg>

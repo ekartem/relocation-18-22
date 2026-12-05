@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1330" height="782" viewBox="0 0 1330 782">
+  <defs>
+    <style type="text/css"><![CDATA[
+      .box      { fill: #FFF; stroke: #000; stroke-width: 2; }
+      .box-new  { fill: #CCC; stroke: #000; stroke-width: 3; }
+      .link     { fill: none; stroke: #000; stroke-width: 2; }
+      .influence{ fill: none; stroke: #000; stroke-width: 2; stroke-dasharray: 7,5; }
+      .label    { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .node     { font: 18px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .detail   { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .ann      { font: bold 18px 'Times New Roman', Times, serif; text-anchor: middle;
+                  stroke: #FFF; stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+    ]]></style>
+    <!-- Arrowhead: tip lands exactly on the target border (refX = width) -->
+    <marker id="arrowhead" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFF"/>
+
+  <!-- ============================================================ -->
+  <!-- Acute triggers and chronic stress factors                    -->
+  <!-- ============================================================ -->
+  <g id="stress-factors">
+    <text class="label" x="120" y="29">Acute stress triggers</text>
+    <ellipse class="box" cx="120" cy="90" rx="96" ry="34"/>
+    <text class="node" x="120" y="85">Several days of</text>
+    <text class="node" x="120" y="107">shelling in a row</text>
+    <ellipse class="box" cx="120" cy="180" rx="92" ry="34"/>
+    <text class="node" x="120" y="175">Severe personal</text>
+    <text class="node" x="120" y="197">damage</text>
+    <ellipse class="box" cx="120" cy="270" rx="106" ry="34"/>
+    <text class="node" x="120" y="265">Family and friends</text>
+    <text class="node" x="120" y="287">have left</text>
+    <text class="label" x="120" y="375">Chronic stress factors</text>
+    <ellipse class="box" cx="120" cy="436" rx="63" ry="34"/>
+    <text class="node" x="120" y="431">Perceived</text>
+    <text class="node" x="120" y="453">unsafety</text>
+    <ellipse class="box" cx="120" cy="526" rx="106" ry="34"/>
+    <text class="node" x="120" y="521">Bad personal</text>
+    <text class="node" x="120" y="543">economic situation</text>
+    <ellipse class="box" cx="120" cy="616" rx="57" ry="34"/>
+    <text class="node" x="120" y="611">Social</text>
+    <text class="node" x="120" y="633">isolation</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Combined score, chronic stress, mobilization anxiety (new)   -->
+  <!-- ============================================================ -->
+  <g id="stress">
+    <rect class="box" x="315" y="288" width="186" height="84" rx="6"/>
+    <text class="label" x="408" y="317">Combined factors</text>
+    <text class="detail" x="408" y="337">when no single trigger</text>
+    <text class="detail" x="408" y="357">exceeds its threshold</text>
+    <rect class="box" x="330" y="504" width="156" height="44" rx="6"/>
+    <text class="label" x="408" y="533">Chronic stress</text>
+    <ellipse class="box-new" cx="408" cy="700" rx="77" ry="34"/>
+    <text class="node" x="408" y="695">Mobilization</text>
+    <text class="node" x="408" y="717">anxiety</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Considering a move, decision noise, staying                  -->
+  <!-- ============================================================ -->
+  <g id="decision">
+    <ellipse class="box-new" cx="686" cy="52" rx="57" ry="34"/>
+    <text class="node" x="686" y="47">Exit-ban</text>
+    <text class="node" x="686" y="69">stress</text>
+    <rect class="box" x="585" y="148" width="202" height="44" rx="6"/>
+    <text class="label" x="686" y="177">Consider relocation</text>
+    <ellipse class="box" cx="686" cy="400" rx="58" ry="34"/>
+    <text class="node" x="686" y="395">Decision</text>
+    <text class="node" x="686" y="417">noise</text>
+    <rect class="box" x="611" y="678" width="150" height="44" rx="6"/>
+    <text class="label" x="686" y="707">Stay</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Destination choice, funds check, illegal attempt (new)       -->
+  <!-- ============================================================ -->
+  <g id="destination">
+    <rect class="box" x="871" y="278" width="184" height="44" rx="6"/>
+    <text class="label" x="963" y="307">Select destination</text>
+    <rect class="box" x="878" y="488" width="171" height="104" rx="6"/>
+    <text class="label" x="964" y="517">Economic check</text>
+    <text class="detail" x="964" y="537">available funds &gt;</text>
+    <text class="detail" x="964" y="557">distance ×</text>
+    <text class="detail" x="964" y="577">(1 − stress factor)</text>
+    <rect class="box-new" x="896" y="666" width="135" height="68" rx="6"/>
+    <text class="label" x="964" y="695">Try to leave</text>
+    <text class="label" x="964" y="719">illegally</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Destination evaluation factors; border and funds (new)       -->
+  <!-- ============================================================ -->
+  <g id="evaluation">
+    <text class="label" x="1234" y="29">Evaluation factors</text>
+    <ellipse class="box" cx="1234" cy="90" rx="75" ry="34"/>
+    <text class="node" x="1234" y="85">Economic</text>
+    <text class="node" x="1234" y="107">expectations</text>
+    <ellipse class="box" cx="1234" cy="180" rx="75" ry="34"/>
+    <text class="node" x="1234" y="175">Safety</text>
+    <text class="node" x="1234" y="197">expectations</text>
+    <ellipse class="box" cx="1234" cy="270" rx="75" ry="34"/>
+    <text class="node" x="1234" y="265">Social</text>
+    <text class="node" x="1234" y="287">expectations</text>
+    <ellipse class="box" cx="1234" cy="360" rx="58" ry="34"/>
+    <text class="node" x="1234" y="355">Distance</text>
+    <text class="node" x="1234" y="377">penalty</text>
+    <ellipse class="box-new" cx="1234" cy="620" rx="86" ry="34"/>
+    <text class="node" x="1234" y="615">Border control</text>
+    <text class="node" x="1234" y="637">strictness</text>
+    <ellipse class="box-new" cx="1234" cy="720" rx="59" ry="34"/>
+    <text class="node" x="1234" y="715">Funds</text>
+    <text class="node" x="1234" y="737">available</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Arrows (solid = flow, dashed = influence) and weights        -->
+  <!-- ============================================================ -->
+  <g id="arrows">
+    <path class="link" d="M 209,103 L 585,156" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 212,178 L 585,170" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 212,253 L 585,184" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 216,100 L 315,306" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 212,190 L 315,324" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 226,280 L 315,342" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 171,416 L 315,358" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 175,453 L 338,504" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 226,526 L 330,526" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 170,600 L 338,548" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 481,288 L 648,192" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 686,86 L 686,148" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 733,192 L 916,278" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 1196,119 L 991,278" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 1180,204 L 1013,278" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 1161,278 L 1055,290" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 1180,348 L 1055,320" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 457,504 L 640,421" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 735,382 L 902,322" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 408,666 L 408,548" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 963,322 L 964,488" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 878,589 L 724,678" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 964,592 L 964,666" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 611,700 L 548,700 L 548,540 L 486,540" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 1165,640 L 1031,680" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 1175,716 L 1031,705" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 964,734 L 964,774 L 408,774 L 408,734" marker-end="url(#arrowhead)"/>
+    <text class="ann" x="259" y="230">3.7</text>
+    <text class="ann" x="258" y="275">3.3</text>
+    <text class="ann" x="263" y="323">4.2</text>
+    <text class="ann" x="279" y="393">5.8</text>
+    <text class="ann" x="1104" y="183">0.22</text>
+    <text class="ann" x="1105" y="229">0.83</text>
+    <text class="ann" x="1113" y="275">0.33</text>
+    <text class="ann" x="1124" y="328">0.14</text>
+    <text class="ann" x="819" y="342">0.01</text>
+    <text class="ann" x="1030" y="411">Final decision</text>
+    <text class="ann" x="801" y="603">Insufficient</text>
+    <text class="ann" x="801" y="625">funds</text>
+    <text class="ann" x="1014" y="624">Sufficient</text>
+    <text class="ann" x="1014" y="646">funds</text>
+    <text class="ann" x="686" y="766">Failure</text>
+  </g>
+</svg>

@@ -1,0 +1,168 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1473" height="782" viewBox="0 0 1473 782">
+  <defs>
+    <style type="text/css"><![CDATA[
+      .box      { fill: #FFF; stroke: #000; stroke-width: 2; }
+      .box-new  { fill: #CCC; stroke: #000; stroke-width: 3; }
+      .link     { fill: none; stroke: #000; stroke-width: 2; }
+      .influence{ fill: none; stroke: #000; stroke-width: 2; stroke-dasharray: 7,5; }
+      .label    { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .node     { font: 18px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .detail   { font: 16px 'Times New Roman', Times, serif; text-anchor: middle; }
+      .ann      { font: bold 18px 'Times New Roman', Times, serif; text-anchor: middle;
+                  stroke: #FFF; stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+    ]]></style>
+    <!-- Arrowhead: tip lands exactly on the target border (refX = width) -->
+    <marker id="arrowhead" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFF"/>
+
+  <!-- ============================================================ -->
+  <!-- Acute triggers and chronic stress factors                    -->
+  <!-- ============================================================ -->
+  <g id="stress-factors">
+    <text class="label" x="154" y="29">Гострі чинники стресу</text>
+    <ellipse class="box" cx="154" cy="90" rx="105" ry="34"/>
+    <text class="node" x="154" y="85">Кілька днів</text>
+    <text class="node" x="154" y="107">обстрілів поспіль</text>
+    <ellipse class="box" cx="154" cy="180" rx="96" ry="34"/>
+    <text class="node" x="154" y="175">Значні особисті</text>
+    <text class="node" x="154" y="197">втрати</text>
+    <ellipse class="box" cx="154" cy="270" rx="86" ry="34"/>
+    <text class="node" x="154" y="265">Від’їзд друзів</text>
+    <text class="node" x="154" y="287">і родичів</text>
+    <text class="label" x="154" y="375">Чинники хронічного стресу</text>
+    <ellipse class="box" cx="154" cy="436" rx="56" ry="34"/>
+    <text class="node" x="154" y="431">Брак</text>
+    <text class="node" x="154" y="453">безпеки</text>
+    <ellipse class="box" cx="154" cy="526" rx="122" ry="34"/>
+    <text class="node" x="154" y="521">Скрутне матеріальне</text>
+    <text class="node" x="154" y="543">становище</text>
+    <ellipse class="box" cx="154" cy="616" rx="68" ry="34"/>
+    <text class="node" x="154" y="611">Соціальна</text>
+    <text class="node" x="154" y="633">ізоляція</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Combined score, chronic stress, mobilization anxiety (new)   -->
+  <!-- ============================================================ -->
+  <g id="stress">
+    <rect class="box" x="382" y="288" width="223" height="84" rx="6"/>
+    <text class="label" x="494" y="317">Сумарна оцінка</text>
+    <text class="detail" x="494" y="337">якщо жоден чинник окремо</text>
+    <text class="detail" x="494" y="357">не перевищує поріг</text>
+    <rect class="box" x="401" y="504" width="185" height="44" rx="6"/>
+    <text class="label" x="494" y="533">Хронічний стрес</text>
+    <ellipse class="box-new" cx="494" cy="700" rx="88" ry="34"/>
+    <text class="node" x="494" y="695">Тривога через</text>
+    <text class="node" x="494" y="717">мобілізацію</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Considering a move, decision noise, staying                  -->
+  <!-- ============================================================ -->
+  <g id="decision">
+    <ellipse class="box-new" cx="793" cy="52" rx="107" ry="34"/>
+    <text class="node" x="793" y="47">Стрес через</text>
+    <text class="node" x="793" y="69">заборону на виїзд</text>
+    <rect class="box" x="702" y="148" width="183" height="44" rx="6"/>
+    <text class="label" x="794" y="177">Розгляд переїзду</text>
+    <ellipse class="box" cx="793" cy="400" rx="71" ry="34"/>
+    <text class="node" x="793" y="395">Випадкова</text>
+    <text class="node" x="793" y="417">складова</text>
+    <rect class="box" x="716" y="678" width="153" height="44" rx="6"/>
+    <text class="label" x="792" y="707">Залишається</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Destination choice, funds check, illegal attempt (new)       -->
+  <!-- ============================================================ -->
+  <g id="destination">
+    <rect class="box" x="1021" y="278" width="138" height="44" rx="6"/>
+    <text class="label" x="1090" y="307">Вибір міста</text>
+    <rect class="box" x="991" y="488" width="198" height="104" rx="6"/>
+    <text class="label" x="1090" y="517">Перевірка коштів</text>
+    <text class="detail" x="1090" y="537">наявні кошти &gt;</text>
+    <text class="detail" x="1090" y="557">відстань ×</text>
+    <text class="detail" x="1090" y="577">(1 − чинник стресу)</text>
+    <rect class="box-new" x="981" y="666" width="218" height="68" rx="6"/>
+    <text class="label" x="1090" y="695">Спроба незаконного</text>
+    <text class="label" x="1090" y="719">виїзду</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Destination evaluation factors; border and funds (new)       -->
+  <!-- ============================================================ -->
+  <g id="evaluation">
+    <text class="label" x="1377" y="29">Чинники оцінки</text>
+    <ellipse class="box" cx="1377" cy="90" rx="74" ry="34"/>
+    <text class="node" x="1377" y="85">Економічні</text>
+    <text class="node" x="1377" y="107">очікування</text>
+    <ellipse class="box" cx="1377" cy="180" rx="86" ry="34"/>
+    <text class="node" x="1377" y="175">Очікування</text>
+    <text class="node" x="1377" y="197">щодо безпеки</text>
+    <ellipse class="box" cx="1377" cy="270" rx="73" ry="34"/>
+    <text class="node" x="1377" y="265">Соціальні</text>
+    <text class="node" x="1377" y="287">очікування</text>
+    <ellipse class="box" cx="1377" cy="360" rx="72" ry="34"/>
+    <text class="node" x="1377" y="355">Штраф</text>
+    <text class="node" x="1377" y="377">за відстань</text>
+    <ellipse class="box-new" cx="1377" cy="620" rx="77" ry="44"/>
+    <text class="node" x="1377" y="604">Суворість</text>
+    <text class="node" x="1377" y="626">прикордонного</text>
+    <text class="node" x="1377" y="648">контролю</text>
+    <ellipse class="box-new" cx="1377" cy="720" rx="51" ry="34"/>
+    <text class="node" x="1377" y="715">Наявні</text>
+    <text class="node" x="1377" y="737">кошти</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Arrows (solid = flow, dashed = influence) and weights        -->
+  <!-- ============================================================ -->
+  <g id="arrows">
+    <path class="link" d="M 252,102 L 702,156" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 250,178 L 702,170" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 234,257 L 702,184" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 259,100 L 382,306" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 250,190 L 382,324" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 240,280 L 382,342" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 203,419 L 382,358" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 205,450 L 411,504" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 276,526 L 401,526" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 214,600 L 411,548" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 572,288 L 752,192" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 793,86 L 793,148" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 844,192 L 1040,278" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 1338,119 L 1120,278" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 1318,205 L 1143,278" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 1306,277 L 1159,293" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 1311,346 L 1159,314" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 546,504 L 740,422" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 851,380 L 1025,322" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 494,666 L 494,548" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 1090,322 L 1090,488" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 993,592 L 833,678" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 1090,592 L 1090,666" marker-end="url(#arrowhead)"/>
+    <path class="link" d="M 716,700 L 651,700 L 651,540 L 586,540" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 1308,639 L 1199,670" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 1326,716 L 1199,708" marker-end="url(#arrowhead)"/>
+    <path class="influence" d="M 1090,734 L 1090,774 L 494,774 L 494,734" marker-end="url(#arrowhead)"/>
+    <text class="ann" x="317" y="230">3,7</text>
+    <text class="ann" x="314" y="275">3,3</text>
+    <text class="ann" x="310" y="323">4,2</text>
+    <text class="ann" x="332" y="395">5,8</text>
+    <text class="ann" x="1240" y="183">0,22</text>
+    <text class="ann" x="1239" y="230">0,83</text>
+    <text class="ann" x="1240" y="276">0,33</text>
+    <text class="ann" x="1243" y="324">0,14</text>
+    <text class="ann" x="938" y="341">0,01</text>
+    <text class="ann" x="1184" y="411">Остаточне рішення</text>
+    <text class="ann" x="913" y="604">Бракує</text>
+    <text class="ann" x="913" y="626">коштів</text>
+    <text class="ann" x="1145" y="624">Коштів</text>
+    <text class="ann" x="1145" y="646">достатньо</text>
+    <text class="ann" x="792" y="766">Невдача</text>
+  </g>
+</svg>
