@@ -3,7 +3,7 @@
   <defs>
     <style type="text/css"><![CDATA[
       .box      { fill: #FFF; stroke: #000; stroke-width: 2; }
-      .box-new  { fill: #F8CECC; stroke: #B85450; stroke-width: 3; }
+      .box-new  { fill: #CCC; stroke: #000; stroke-width: 3; }
       .link     { fill: none; stroke: #000; stroke-width: 2; }
       .influence{ fill: none; stroke: #000; stroke-width: 2; stroke-dasharray: 7,5; }
       .label    { font: bold 20px 'Times New Roman', Times, serif; text-anchor: middle; }
